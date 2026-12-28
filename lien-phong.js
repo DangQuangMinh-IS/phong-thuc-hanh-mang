@@ -15,7 +15,7 @@ function lienPhong(){
  ];
  const host=document.getElementById('casework');
  host.innerHTML=`<section class="panel pad stack"><div class="eyebrow">Kiểm tra liên phòng · Quán Mây</div>
- <h2>Vì sao An thấy thực đơn nhưng mất tên đăng nhập?</h2>
+ <a href="do-an.html#session">Thực hành tiếp với 12 ca Quán Mây →</a><h2>Vì sao An thấy thực đơn nhưng mất tên đăng nhập?</h2>
  <p>An đăng nhập ở A. Lần sau A nghỉ, B phục vụ. Hãy mở các phòng bên dưới trong thẻ mới, đối chiếu cùng một lượt tải và điền bằng chứng. Mẫu hoc.test chỉ để học cách đếm, số liệu đề lấy từ may.test.</p>
  <div class="keys"><a target="_blank" rel="noopener" href="chuyen-sau.html#tcp/3/3">1 · Ôn cách đếm ACK ↗</a>
  <a target="_blank" rel="noopener" href="phong-lab.html?ca=may#web">2 · Theo gói và TLS của An ↗</a>

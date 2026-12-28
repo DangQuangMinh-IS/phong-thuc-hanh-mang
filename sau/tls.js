@@ -110,7 +110,8 @@
    const extra=chip(['Trên dây',i<=1?'Hello rõ':i===2?'Không có gói':i<8?'Khóa bắt tay':'Khóa ứng dụng',i>2?'live':''],
     ['Danh tính',i<4?'Chưa kiểm':fail&&i<=5?'Lỗi':i===4?'Đã xét chuỗi':'Đã xét chữ ký',fail&&i<=5?'wait':i>=5?'live':''],
     ['Kết nối',fail?'Dừng':i<7?'Đang bắt tay':'Sẵn sàng',fail?'wait':i>=7?'live':'']);
-   if(fail)return {...s(failure[1],failure[2],failure[3],[['Bước',i===1?'Sau ClientHello':sig],['HTTP',i<8?'Chưa gửi':'Đã gửi, không nhận nội dung']], '!',extra),link};
+   if(fail)return {...s(failure[1],failure[2],failure[3],[['Bước',i===1?'Sau ClientHello':sig],['HTTP',i<8?'Chưa gửi':'Đã gửi, không nhận nội dung']], '!',extra),
+    link:m===7?'record':link,at:m===7?'1/6':m>=2&&m<=5?(m-1)+'/'+(m+1):undefined};
    return {...s(sig,t,b,fields,dir,extra),link};
   });
  }

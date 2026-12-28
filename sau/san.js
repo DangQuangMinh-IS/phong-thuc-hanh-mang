@@ -46,7 +46,7 @@ const ChuyenSau = (() => {
     });
     $('stage').innerHTML=diagram(s)+s.extra;
     $('story').innerHTML=`<div><div class="eyebrow">${s.dir==='!'?'Cần kiểm tra':lesson.name}</div><h2>${s.title}</h2><p>${s.body}</p>
-      ${s.link?`<p><a href="#${s.link}${s.at?'/'+s.at:''}~${NoiBai.path('s')}">Xem bài ${lessons.find(l=>l.id===s.link).name} →</a></p>`:''}${lesson.id==='di'&&i===7?'<a href="index.html#goi">So sánh số tương đối ở C04 →</a>':''}</div>
+      ${s.link?`<p><a href="#${s.link}${s.at?'/'+s.at:''}~${NoiBai.path('s')}">Xem bài ${lessons.find(l=>l.id===s.link).name} →</a></p>`:''}${lesson.id==='di'&&i===7?'<a href="index.html#goi/5">So sánh số tương đối ở C04 →</a>':''}</div>
       <div class="readout">${s.fields.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>`;
     $('trace')?.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
   }

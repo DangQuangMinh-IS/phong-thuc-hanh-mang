@@ -20,19 +20,26 @@ window.Nghe=(()=>{
  ];
  const labels=['Mạng nâng cao','Bên trong server','Mạng công ty','Linux & Windows','Quản trị web','Lập trình web','PostgreSQL','Phát hành','Đo hiệu năng'];
  const labNames={labnet:'Chia mạng',tang:'Thí nghiệm tầng','socket/2/1':'Hai kết nối',socket:'Socket thật','lab-tree':'Cây bao trùm',net:'VLAN & ACL',linux:'Linux',win:'Windows Server',ca:'Chứng chỉ',may:'Dựng server',http:'HTTP & API',phien:'Đăng nhập',db:'Dữ liệu',dr:'Khôi phục',vm:'Máy ảo',auto:'Tự động hóa',monitor:'Vận hành',quiz:'Tự kiểm tra'};
- const links=n=>`<div class="keys">${practice[n].map((l,i)=>`<a href="${l}">Thực hành ${i+1} · ${labNames[l.split('#')[1]]} ↗</a>`).join('')} ${NoiBai.exam}</div>`;
+ const incidents=['dns','pool','wifi','ha','tls','login','retry','ha','timeout'];
+ const links=n=>`<div class="keys">${practice[n].map((l,i)=>`<a href="${l}">Thực hành ${i+1} · ${labNames[l.split('#')[1]]} ↗</a>`).join('')} <a href="do-an.html#${incidents[n]}">Tự xử lý sự cố →</a></div>`;
  function overview(host){
   host.innerHTML=`<div class="eyebrow">Từ mạng đến vận hành · 16 tuần</div><h1>Học theo đường đi của một đơn hàng</h1>
    <p class="intro">Theo An từ máy cá nhân tới Quán Mây. Mỗi chặng có một việc cần làm, một mô phỏng và một kết quả bạn có thể tự kiểm tra. Chỉ đánh dấu khi bạn giải thích lại được bằng số liệu.</p>
    <div class="stack"><section class="panel pad stack"><div class="flex between"><b id="count"></b><a href="index.html#quiz">Kiểm tra liên phòng →</a></div>
    <progress max="16" id="weeks" style="width:100%;accent-color:var(--sea)" aria-label="Số tuần đã hoàn thành"></progress>
    <div class="micro" id="saved">Dấu hoàn thành lưu trên trình duyệt này. Dùng dữ liệu thử và VM riêng cho bài cần máy thật.</div></section>
-   <details><summary>Đi từ 14 bài cơ bản sang 12 bài chuyên sâu</summary>
+   <div class="notice"><a href="do-an.html">Đồ án Quán Mây · 12 ca xử lý sự cố →</a><p>Từ máy của An qua VLAN, DNS và CDN tới hai nhánh Nginx, API và kho dữ liệu. Chẩn đoán bằng log, sửa trong mô hình rồi nộp bằng chứng trước và sau.</p></div><details><summary>Đi từ 14 bài cơ bản sang 12 bài chuyên sâu</summary>
    ${NoiBai.basic.map(([id,name,s,task],i)=>{
     const n=NoiBai.deep.findIndex(d=>d[0]===s);
     return `<p><a href="index.html#${id}">C${i+1} · ${name}</a> → <a href="chuyen-sau.html#${s}">S${n+1} · ${NoiBai.deep[n][1]}</a><br>${task}</p>`
    }).join('')}
    <p>Học thêm <a href="chuyen-sau.html#ca">S08 · Chứng chỉ</a> và <a href="chuyen-sau.html#khoa">S09 · Trao đổi khóa</a> trước S10. Vẽ hai mũi tên riêng cho chữ ký của server và bí mật tạm của phiên.</p></details>
+   <details><summary>Chọn hướng học sau phần chung</summary>
+   <p><b>Kỹ sư mạng.</b> Diễn tập hội tụ OSPF, VPN và MTU, roaming Wi-Fi, rồi thử chính sách BGP trong lab cô lập. Ghi mất gói trong lúc chuyển đường.</p>
+   <p><b>Quản trị máy chủ.</b> Dựng lại miền AD, đồng bộ giờ và DNS, áp chính sách, vá VM và phục hồi quyền tệp từ bản sao.</p>
+   <p><b>Quản trị web.</b> Thực hành ACME, CDN, giới hạn tải và log Nginx. So 499 khi client ngắt với 502, 503 và 504 tại proxy. Đối chiếu cùng mã yêu cầu.</p>
+   <p><b>Lập trình web.</b> Thêm TypeScript, accessibility, phân trang API, kiểm thử quyền từng tài khoản, hàng đợi và WebSocket. Thử giao diện khi API chậm hoặc mất kết nối.</p>
+   <p><b>DevOps và SRE.</b> Tự động hóa kiểm tra sau phát hành, rollback và đo SLO. Dựng lại dịch vụ ở môi trường mới trước khi tăng quy mô.</p></details>
    ${road.map(([week,title,work,out,room,url,ref],i)=>{
     const [a,b=a]=week.split('–').map(Number);
     return `<section class="panel pad"><div class="eyebrow">Tuần ${week}</div><h2>${title}</h2>

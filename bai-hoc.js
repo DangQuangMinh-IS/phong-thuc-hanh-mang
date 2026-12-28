@@ -207,7 +207,7 @@ const frameset=[
  [2,'SYN, ACK','Máy chủ đổi vai nguồn và đích. Nó xác nhận SYN của máy khách và gửi SYN của mình.'],
  [3,'ACK','Lượt cuối của bắt tay TCP. Chưa có dữ liệu ứng dụng. Hai bên đã có thể gửi dữ liệu.'],
  [4,'GET','Máy khách xin trang /download.html bằng HTTP không mã hóa. Chọn “Cổng đích” rồi “Ba chữ GET” và đối chiếu các byte màu xanh.'],
- [5,'ACK','Máy chủ đã nhận 479 byte yêu cầu. ACK tương đối bằng 480 vì byte dữ liệu đầu tiên bắt đầu ở số 1. ACK này chưa nói trang có tồn tại hay không.'],
+ [5,'ACK','Máy chủ đã nhận 479 byte yêu cầu. ACK tương đối bằng 480 vì byte dữ liệu đầu tiên bắt đầu ở số 1. ACK này chưa nói trang có tồn tại hay không. <a href="phong-lab.html#doc">Đối chiếu bản ghi thứ hai</a> dùng SEQ gốc 1001 + 57 byte = ACK 1058. Đây là hai kết nối khác nhau. Hãy trừ ISN 1000 để được ACK tương đối 58 ở bản thứ hai.'],
  [6,'200 OK','Đầu phản hồi nằm trong đoạn TCP có 1.380 byte dữ liệu. Trạng thái HTTP 200 nằm ngay đầu phần đó. Khung 8 sẽ mang phần tiếp theo.'],
  [7,'ACK','Máy khách xác nhận 1.380 byte đầu của phản hồi. Số tiếp theo cần nhận là 1381.'],
  [8,'Dữ liệu tiếp','Vẫn cùng kết nối TCP. Dữ liệu tiếp nối ở số thứ tự 1381. Một phản hồi HTTP có thể trải trên nhiều gói.'],
@@ -242,6 +242,7 @@ function inspect(){
 }
 function packet(n){
  selected=n;full=false;
+ NoiBai.save('goi/'+n);NoiBai.update();
  const {bytes:b,ms}=frames[n-1], dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
  const u16=i=>dv.getUint16(i),u32=i=>dv.getUint32(i);
  const ip=i=>b.slice(i,i+4).join('.'),mac=i=>hexBytes(b.slice(i,i+6)).replaceAll(' ',':');
@@ -427,7 +428,7 @@ function render(){
  if(idx===0){show(pos);observer=new ResizeObserver(draw);observer.observe($('scene'))}
  if(idx===1){pic(0);proxy(0)}
  if(idx===2){layer(0);loss(0)}
- if(idx===3)packet(4);
+ if(idx===3)packet(frameset.some(([k])=>k===pos+1)&&key==='goi'&&location.hash.startsWith('#goi/')?pos+1:4);
  if(idx===4)compare(0);
  if(current==='web'){buildWeb(0);breakWeb(0)}
  if(current==='http'){QuanMay.mount($('offlineHttp'),'http');group(1)}

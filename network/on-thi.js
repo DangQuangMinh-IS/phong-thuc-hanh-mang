@@ -161,6 +161,14 @@ const NetPlus=(()=>{
   $('askFinish').innerHTML=`<div class="tip">Còn ${blanks} câu trống. Khi nộp, câu trống tính là chưa đúng.<div class="flex gap"><button onclick="NetPlus.blank()">Về câu trống</button><button onclick="NetPlus.finish()">Vẫn nộp</button></div></div>`;
   $('askFinish').scrollIntoView({block:'nearest'})
  }
+ const reviewLab={
+  '1.1':'chuyen-sau.html#record','1.2':'index.html#do','1.3':'hoc-nghe.html#phat/2/1','1.4':'chuyen-sau.html#socket',
+  '1.5':'index.html#do','1.6':'xuong-mang.html','1.7':'index.html#labnet','1.8':'hoc-nghe.html#mang/2/1',
+  '2.1':'hoc-nghe.html#mang','2.2':'hoc-nghe.html#vlan','2.3':'hoc-nghe.html#mang/1/1','2.4':'van-hanh.html#rack',
+  '3.1':'van-hanh.html#auto','3.2':'hoc-nghe.html#do','3.3':'do-an.html#restore','3.4':'do-an.html#dns','3.5':'van-hanh.html#rack',
+  '4.1':'hoc-nghe.html#he/2/1','4.2':'van-hanh.html#monitor','4.3':'hoc-nghe.html#vlan/1/1',
+  '5.1':'do-an.html','5.2':'xuong-mang.html','5.3':'do-an.html#wifi','5.4':'chuyen-sau.html#byte','5.5':'phong-lab.html#doc'
+ };
  function finish(){
   stop();
   memory.last=attempt.rows.map(({key,choice})=>({key,choice}));
@@ -182,7 +190,7 @@ const NetPlus=(()=>{
   ${ids.length?'Mở lại các mục cần ôn':'Hãy giải thích đáp án mà không nhìn gợi ý.'}<div class="keys">${ids.map(id=>`<button onclick="NetPlus.review('${id}')">${id} · ${find(id)[1]}</button>`).join('')}</div>
   ${rows.map((a,i)=>{
    const q=byKey(a.key);
-   return `<details ${a.choice===0?'':'open'}><summary>${i+1} · ${a.choice===0?'Đúng':a.choice<0?'Bỏ trống':'Cần ôn'} · ${q.q}</summary><p>Bạn chọn <b>${q.options[a.choice]||'Chưa trả lời'}</b>.</p><p>Đáp án đúng là <b>${q.options[0]}</b>. ${q.explain}</p></details>`
+   return `<details ${a.choice===0?'':'open'}><summary>${i+1} · ${a.choice===0?'Đúng':a.choice<0?'Bỏ trống':'Cần ôn'} · ${q.q}</summary><p>Bạn chọn <b>${q.options[a.choice]||'Chưa trả lời'}</b>.</p><p>Đáp án đúng là <b>${q.options[0]}</b>. ${q.explain}</p>${a.choice!==0?`<a target="_blank" rel="noopener" href="${reviewLab[q.id]}">Thử lại trong mô phỏng ↗</a>`:''}</details>`
   }).join('')}`;
   $('examBoard').scrollIntoView({block:'start'})
  }

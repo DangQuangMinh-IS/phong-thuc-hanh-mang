@@ -47,7 +47,7 @@ const NoiBai=(()=>{
    const file=ref.startsWith('s.')?'chuyen-sau':'index';
    return `<p><a href="${file}.html#${[ref.slice(2),...rest].join('~')}">← Trở về tình huống vừa xem</a></p>`;
  }
- const exam='<a href="index.html#quiz/1">Thử sức với ca liên phòng →</a>';
+ const exam='<a href="index.html#quiz/1">Thử sức với ca liên phòng →</a> <a href="do-an.html">Đồ án 12 ca →</a>';
  function bridge(i){
    const [id,,topic,task]=basic[i],n=deep.findIndex(d=>d[0]===topic);
    return `<section class="panel pad gap"><div class="eyebrow">Nối bài · C${num(i)} → S${num(n)}</div>

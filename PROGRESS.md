@@ -12,7 +12,7 @@
 8. ACK của hai chiều có nhãn độc lập.
 9. Phân loại loopback, broadcast giới hạn và multicast riêng.
 10. Cửa sổ có ba thanh trượt và biểu đồ riêng.
-11. Mỗi bài cơ bản và chuyên sâu có bài đối chiếu. C01, C10 và mô phỏng chuyên sâu giữ bước trên URL. Liên kết mở rộng lưu tối đa bốn điểm trở về.
+11. Mỗi bài cơ bản và chuyên sâu có bài đối chiếu. C01, C04, C10 và mô phỏng chuyên sâu giữ bước trên URL. Liên kết mở rộng lưu tối đa bốn điểm trở về.
 12. Các bài cần Python có liên kết ZIP và giải thích localhost.
 13. Ca Quán Mây ở C14 chấm 10 dữ kiện và nhận định.
 
@@ -22,6 +22,8 @@ Chạy `node tests/chuyen-sau.cjs`, `node tests/lien-phong.cjs`, `python -B lab/
 
 Chín mảng học nghề, 27 tình huống với 108 bước, chín bàn thử và lộ trình 16 tuần. Có liên kết sang lab, nguồn đọc và kiểm tra tiến độ ở máy người học. Chạy `node tests/hoc-nghe.cjs` với Chrome và playwright-core.
 
-## Giai đoạn 3 · Tiếp theo
+## Giai đoạn 3 · Đã kiểm tra
 
-Phòng mô phỏng doanh nghiệp, xử lý sự cố và chấm bằng chứng.
+Đồ án Quán Mây có 17 nút, 12 ca, 36 phương án. Thử ca sai, hoàn tác, sửa, so log, nộp bằng chứng và tải biên bản. Bộ chấm yêu cầu ít nhất 8/10 và xác nhận kết quả sau sửa. Kiểm tra dữ liệu với `node tests/do-an.cjs --model` hoặc cả trình duyệt với `node tests/do-an.cjs`. Ba bộ kiểm thử trình duyệt nhận URL thư mục có dấu / cuối làm đối số tùy chọn.
+
+Mô phỏng dùng dữ liệu giả và một lỗi gốc mỗi ca. Trạng thái đánh dấu và điểm đạt được lưu cục bộ khi trình duyệt cho phép. Chấm điểm phục vụ tự học. Mốc thời gian DNS, xử lý log và diễn tập khôi phục độc lập nhau.
