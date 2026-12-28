@@ -1,6 +1,7 @@
 'use strict';
 // Hàm dùng chung cho cả file:// và Pages. Số bước trong liên kết bắt đầu từ 1.
 const NoiBai=(()=>{
+ const career=['mang','vlan','nhan','nhan','he','code','code','host','code','do','vlan','mang','do','do'];
  const basic=[["di","Hành trình","di","Vẽ lại IP và MAC ở ba chặng, nêu điểm PAT đầu tiên."],
   ["do","Thiết bị","nat","Chỉ ra thiết bị nào thay MAC, dịch cổng hoặc kết thúc TLS."],
   ["osi","7 tầng OSI","record","Giải thích vì sao 1 yêu cầu có thể qua nhiều segment."],
@@ -51,7 +52,7 @@ const NoiBai=(()=>{
    const [id,,topic,task]=basic[i],n=deep.findIndex(d=>d[0]===topic);
    return `<section class="panel pad gap"><div class="eyebrow">Nối bài · C${num(i)} → S${num(n)}</div>
      <p>${task}</p><div class="keys"><a data-deep="${topic}" href="chuyen-sau.html#${topic}">${deep[n][1]} →</a>
-     ${id==='dong'?exam:''}</div></section>`;
+     <a href="hoc-nghe.html#${career[i]}">Ứng dụng vào công việc ↗</a> ${id==='dong'?exam:''}</div></section>`;
  }
  function update(){
    document.querySelectorAll('main a[data-deep]').forEach(a=>a.href='chuyen-sau.html#'+a.dataset.deep+'~'+path('c'));
@@ -59,7 +60,7 @@ const NoiBai=(()=>{
  function returnLinks(i){
    const [,,c,lab]=deep[i];
    const links=c.split(', ').map(tag=>{const [id,title]=basic[+tag.slice(1)-1];return `<a href="index.html#${id}">${tag} · ${title}</a>`});
-   return `<div class="keys">${links.join(' ')} <a href="${lab}">Đối chiếu trong bài thực hành ↗</a> ${exam}</div>`;
+   return `<div class="keys">${links.join(' ')} <a href="${lab}">Đối chiếu trong bài thực hành ↗</a> <a href="hoc-nghe.html#${['vlan','mang','nhan','mang','nhan','code','host','host','host','host','mang','code'][i]}">Học tiếp theo nghề ↗</a> ${exam}</div>`;
  }
  return {basic,deep,download,save,back,path,bridge,update,returnLinks,exam};
 })();

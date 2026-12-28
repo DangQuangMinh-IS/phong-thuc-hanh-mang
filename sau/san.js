@@ -2,6 +2,8 @@
 const ChuyenSau = (() => {
   const $ = id => document.getElementById(id);
   const lessons = [], tools = {};
+  const course=window.Nghe;
+  const series=course?'Từ mạng đến vận hành':'Kết nối chuyên sâu';
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const num = n => String(n).padStart(2,'0');
   const step = (signal,title,body,fields,dir='>',extra='',ends) =>
@@ -57,7 +59,7 @@ const ChuyenSau = (() => {
   }
   function trace(){
     if(!$('trace'))return;
-    const [a,b]=lesson.ends||peers;
+    const [a,b]=course?[[0,'Chặng'],[0,'Kết quả']]:lesson.ends||peers;
     $('trace').innerHTML=`<div class="flex between"><b>${a[1]}</b><b>${b[1]}</b></div>`+
       steps.map((s,i)=>{
         const nums=lesson.id==='tcp'?s.fields.slice(0,3).map(([k,v])=>k.split(' ')[0]+' '+v).join(' · '):s.title;
@@ -84,15 +86,17 @@ const ChuyenSau = (() => {
   function open() {
     stop();
     const [key,m,p]=location.hash.slice(1).split('~')[0].split('/');
+    const overview=course&&(!key||key==='lo');
     const n=Math.max(0,lessons.findIndex(l=>l.id===key));
     lesson=lessons[n];
     const {id,name,title,lead,cases=[],notes,quiz,refs}=lesson;
-    document.title=name+' • Kết nối chuyên sâu';
-    document.querySelector('nav').innerHTML=lessons.map((l,j)=>`<a href="#${l.id}" ${j===n?'aria-current="page"':''}><span>${num(j+1)}</span>${l.name}</a>`).join('');
+    document.title=(overview?'Lộ trình 16 tuần':name)+' • '+series;
+    document.querySelector('nav').innerHTML=lessons.map((l,j)=>`<a href="#${l.id}" ${j===n&&!overview?'aria-current="page"':''}><span>${num(j+1)}</span>${l.name}</a>`).join('');
+    if(overview){course.overview($('main'));window.scrollTo(0,0);return}
     const [question,answers,correct,why]=quiz;
     const prev=lessons[n-1],next=lessons[n+1];
-    $('main').innerHTML=`<div class="eyebrow">Kết nối chuyên sâu · ${num(n+1)} / ${lessons.length}</div>
-      ${NoiBai.back()}<h1>${title}</h1><p class="intro">${lead}</p>
+    $('main').innerHTML=`<div class="eyebrow">${series} · ${num(n+1)} / ${lessons.length}</div>
+      ${NoiBai.back()}<h1>${title}</h1><p class="intro">${lead}</p>${course?'<p><a href="#lo">← Lộ trình 16 tuần</a></p><div style="height:12px"></div>':''}
       <div class="stack">
         <section class="panel" aria-label="Mô phỏng từng bước">
           <div id="modes" class="keys">${cases.map((c,j)=>`<button data-case="${j}">${c}</button>`).join('')}</div>
@@ -109,14 +113,14 @@ const ChuyenSau = (() => {
             <select id="speed" aria-label="Thời gian mỗi bước"><option value="8000">8 giây</option><option value="4000" selected>4 giây</option><option value="1500">1,5 giây</option></select>
             <button id="last">Xem kết quả</button><button id="reset">Về đầu</button></div>
         </section>
-        ${['tcp','tls','khoa','byte','tab'].includes(id)?'<details><summary>Xem cả trình tự và chọn lượt cần soi</summary><div id="trace"></div></details>':''}
+        ${course||['tcp','tls','khoa','byte','tab'].includes(id)?'<details><summary>Xem cả trình tự và chọn lượt cần soi</summary><div id="trace"></div></details>':''}
         <div id="try"></div>
-        ${NoiBai.returnLinks(n)}
+        ${course?course.links(n):NoiBai.returnLinks(n)}
         ${notes.map(([q,a])=>`<details><summary>${q}</summary><div class="gap">${a}</div></details>`).join('')}
         <section class="panel pad"><div class="eyebrow">Tự kiểm tra</div><h2>${question}</h2>
           <div class="keys gap" id="answers">${answers.map((a,j)=>`<button data-answer="${j}">${a}</button>`).join('')}</div>
           <div id="result" role="status"></div></section>
-        <div class="micro">Mô phỏng học tập · Tên miền và số liệu ví dụ · Đối chiếu ${refs.map(r=>`<a href="https://www.rfc-editor.org/rfc/rfc${r}.html">RFC ${r}</a>`).join(' · ')}</div>
+        <div class="micro">Mô phỏng học tập · Tên miền và số liệu ví dụ · Đối chiếu ${refs.map(r=>Array.isArray(r)?`<a href="${r[1]}">${r[0]}</a>`:`<a href="https://www.rfc-editor.org/rfc/rfc${r}.html">RFC ${r}</a>`).join(' · ')}</div>
       </div>
       <div class="foot">${prev?`<a href="#${prev.id}">← ${prev.name}</a>`:'<a href="index.html">← Bài cơ bản</a>'}
       ${next?`<a href="#${next.id}">${next.name} →</a>`:NoiBai.exam}</div>`;

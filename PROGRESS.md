@@ -18,9 +18,9 @@
 
 Chạy `node tests/chuyen-sau.cjs`, `node tests/lien-phong.cjs`, `python -B lab/kiem_tra.py`. Kiểm tra giao diện bằng Chrome với playwright-core và `node tests/trinh-duyet.cjs`.
 
-## Giai đoạn 2 · Tiếp theo
+## Giai đoạn 2 · Đã kiểm tra
 
-Chín mảng học nghề và lộ trình 16 tuần.
+Chín mảng học nghề, 27 tình huống với 108 bước, chín bàn thử và lộ trình 16 tuần. Có liên kết sang lab, nguồn đọc và kiểm tra tiến độ ở máy người học. Chạy `node tests/hoc-nghe.cjs` với Chrome và playwright-core.
 
 ## Giai đoạn 3 · Tiếp theo
 
