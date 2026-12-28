@@ -38,7 +38,7 @@ const webFaults=[
 ];
 function liveInstructions(){
  return `<section class="panel pad stack"><div class="flex between"><h2>Mở quán thật trên máy</h2><span class="tag">Windows · Python 3.10+</span></div>
- <div><p>Nhấp đúp <code>chay-web.cmd</code> trong thư mục bài học. Một cửa sổ lệnh in địa chỉ <code>http://127.0.0.1:…/</code> và mở trình duyệt. Giữ cửa sổ lệnh trong lúc thử. Nếu muốn dùng Terminal, chạy <code>python -X utf8 may_chu.py --mo</code>.</p>
+ <div>${NoiBai.download}<p>Nhấp đúp <code>chay-web.cmd</code> trong thư mục bài học. Một cửa sổ lệnh in địa chỉ <code>http://127.0.0.1:…/</code> và mở trình duyệt. Giữ cửa sổ lệnh trong lúc thử. Nếu muốn dùng Terminal, chạy <code>python -X utf8 may_chu.py --mo</code>.</p>
  <ol><li>Nhấn <b>F12 → Network → Ctrl + R</b>. Bấm dòng tài liệu, xem <b>Response</b>. Tìm ba đường dẫn <code>/quan.css</code>, <code>/quan.js</code> và <code>/ly.svg</code>.</li>
  <li>Chọn <b>Fetch/XHR</b> rồi bấm dòng <code>mon</code>. Tìm giá 35000. So sánh chữ “Đang lấy giá…” trong HTML ban đầu với giá trong thẻ <b>Elements</b>.</li>
  <li>Chọn <b>POST Tạo đơn</b>. Trong dòng <code>don</code>, xem <b>Payload</b> (đã gửi), <b>Response</b> (nhận lại) và <b>Headers → X-Node</b> (nút đã xử lý). Thử GET hai lần.</li></ol>

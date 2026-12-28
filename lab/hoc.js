@@ -198,7 +198,7 @@ views.socket=()=>{
  main.innerHTML=bar('Viết và chạy server đầu tiên','Bài Python dùng thư viện chuẩn, không cần cài thêm gói. Chạy trong thư mục đã giải nén. Không nhập dữ liệu riêng tư.')+
  `<div class="stack"><div class="split">
  <section class="card stack"><h2>1 · TCP echo và DNS qua UDP</h2>
- <p>Nhấp đúp <b>chay-socket.cmd</b> trong thư mục bộ học, hoặc dùng lệnh dưới đây. Mở <a href="lab/socket_lab.py">socket_lab.py</a> bằng trình soạn thảo để đối chiếu từng hàm.</p>
+ ${NoiBai.download}<p>Nhấp đúp <b>chay-socket.cmd</b> trong thư mục bộ học, hoặc dùng lệnh dưới đây. Mở <a href="lab/socket_lab.py">socket_lab.py</a> bằng trình soạn thảo để đối chiếu từng hàm.</p>
  ${code('python -X utf8 -B lab/socket_lab.py --step 3 --text "Xin chào"\npython -X utf8 -B lab/socket_lab.py --step 1 --backlog 2')}
  <div class="blockline"><span>socket</span><span>bind</span><span>listen</span><span>accept</span></div>
  <ol><li><code>socket(AF_INET, SOCK_STREAM)</code> tạo socket TCP/IPv4 kiểu Berkeley. <code>bind((127.0.0.1, 0))</code> nhờ hệ điều hành chọn cổng trống trên loopback.</li>
@@ -219,7 +219,7 @@ views.socket=()=>{
  <li>Trong mẫu HTTP, đổi GET thành POST rồi thêm hỗ trợ phương thức đó có kiểm tra Content-Length, giới hạn 4096 byte. Giữ nguyên kiểm tra Host. Parser đi kèm chỉ xử lý mẫu GET, không dùng làm server công cộng.</li></ol></details>
  <p>Trong bài, client gọi shutdown chiều gửi trước. Bên chủ động đóng thường vào TIME_WAIT để xử lý lại FIN muộn và hạn chế nhầm lẫn giữa hai phiên. Thử quan sát <code>Get-NetTCPConnection -State TimeWait</code> trên Windows hoặc <code>ss -tan state time-wait</code> trên Linux rồi đối chiếu cổng được in.</p></section></div>
  <section class="card stack"><h2>3 · Hai HTTP server thật, một request</h2>
- <div class="split"><div class="stack"><p>Chạy <b>chay-proxy.cmd</b> hoặc lệnh dưới. Terminal in URL App và URL proxy. Mở cả hai trong Chrome. Cổng chọn tự động, phiên mặc định dừng sau 15 phút hoặc nhấn Ctrl+C.</p>
+ <div class="split"><div class="stack">${NoiBai.download}<p>Chạy <b>chay-proxy.cmd</b> hoặc lệnh dưới. Terminal in URL App và URL proxy. Mở cả hai trong Chrome. Cổng chọn tự động, phiên mặc định dừng sau 15 phút hoặc nhấn Ctrl+C.</p>
  ${code('python -X utf8 -B lab/origin.py')}
  <p>Mở F12 → Network. Thử <code>/menu</code>, <code>/old</code>, <code>/private</code>, <code>/missing</code>, <code>/error</code> và <code>/slow</code>. Xem Status, Location, X-Lab-ID và body. Ghép X-Lab-ID với hai dòng Proxy và App trong terminal. Đây là mã bài học, khác Cf-Ray.</p></div>
  <div class="stack">${tip('App cần 2 giây cho /slow. Gọi thẳng sẽ được 200. Qua proxy Python có timeout 1 giây, client thấy 504 dù app vẫn hoàn tất về sau.')}

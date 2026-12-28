@@ -1,0 +1,27 @@
+# Tiến độ phòng thực hành
+
+## Giai đoạn 1 · Đã kiểm tra
+
+1. Liên kết từ A mở đúng ánh xạ 62001 của A, kể cả chiều về.
+2. Lượt accept và recv của B hiển thị đúng đầu xa sau PAT.
+3. TLS 1.3 chọn ALPN trong EncryptedExtensions.
+4. Danh sách tài nguyên và biểu đồ cùng dựa trên trạng thái HTML, kể cả 503 và cache.
+5. Điểm HTTPS dựa trên đường đi thực tới LB, gồm DC01 và DNS.
+6. C01 báo trước khi chuyển ví dụ HTTP/1.1 sang h2.
+7. TCP thuần dùng 9000, HTTPS dùng 443 rồi tới ClientHello.
+8. ACK của hai chiều có nhãn độc lập.
+9. Phân loại loopback, broadcast giới hạn và multicast riêng.
+10. Cửa sổ có ba thanh trượt và biểu đồ riêng.
+11. Mỗi bài cơ bản và chuyên sâu có bài đối chiếu. C01, C10 và mô phỏng chuyên sâu giữ bước trên URL. Liên kết mở rộng lưu tối đa bốn điểm trở về.
+12. Các bài cần Python có liên kết ZIP và giải thích localhost.
+13. Ca Quán Mây ở C14 chấm 10 dữ kiện và nhận định.
+
+Chạy `node tests/chuyen-sau.cjs`, `node tests/lien-phong.cjs`, `python -B lab/kiem_tra.py`. Kiểm tra giao diện bằng Chrome với playwright-core và `node tests/trinh-duyet.cjs`.
+
+## Giai đoạn 2 · Tiếp theo
+
+Chín mảng học nghề và lộ trình 16 tuần.
+
+## Giai đoạn 3 · Tiếp theo
+
+Phòng mô phỏng doanh nghiệp, xử lý sự cố và chấm bằng chứng.

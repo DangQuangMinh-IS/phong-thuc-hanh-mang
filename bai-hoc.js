@@ -86,12 +86,13 @@ function play(){
 function show(i,manual=false){
  if(manual)pause();
  slide=Math.min(Math.max(i,0),steps.length-1);
+ NoiBai.save('di/'+(slide+1));NoiBai.update();
  const [part,title,,,label,body,rows]=steps[slide];
  $('prev').disabled=slide===0;
  $('next').textContent=slide===steps.length-1?'↻ Xem lại':'Tiếp →';
  $('num').textContent=`Bước ${number(slide+1)} / ${steps.length}`;
- const detail=slide>=4&&slide<=6?['tcp','Theo dõi SEQ và ACK']:slide===7||slide===8?['tls','Mở từng bước TLS 1.3']:slide===10?['nat','Tra bảng NAT cho ba máy']:slide===9?['record','Soi dữ liệu trước và sau TLS']:slide===14?['tab','Theo phản hồi về đúng tab']:null;
- $('story').innerHTML=`<div><div class="eyebrow">${part}</div><h2>${title}</h2><p>${body}</p>${detail?`<p><a href="chuyen-sau.html#${detail[0]}">${detail[1]} →</a></p>`:''}</div>${grid(rows)}`;
+ const detail=slide>=4&&slide<=6?['tcp/3/'+(slide-3),'Theo dõi SEQ và ACK']:slide===7||slide===8?['tls','Mở từng bước TLS 1.3']:slide===10?['nat/1/1','Tra bảng NAT cho ba máy']:slide===9?['record','Soi dữ liệu trước và sau TLS']:slide===14?['tab/0/4','Theo phản hồi về đúng tab']:null;
+ $('story').innerHTML=`<div><div class="eyebrow">${part}</div><h2>${title}</h2><p>${body}</p>${[7,8,9,14].includes(slide)?'<p class="notice">Giữ hoc.test, đổi HTTP/1.1 sang HTTP/2 ở bài sâu. <br>1.1 · <code>GET /chao HTTP/1.1</code><br>h2 · <code>:method GET</code> và <code>:path /chao</code> trên một stream.</p>':''}${detail?`<p><a href="chuyen-sau.html#${detail[0]}~${NoiBai.path('c')}">${detail[1]} →</a></p>`:''}</div>${grid(rows)}`;
  $('track').querySelectorAll('button').forEach((b,n)=>{b.className=n===slide?'now':n<slide?'past':'';b.setAttribute('aria-pressed',n===slide)});
  draw()
 }
@@ -322,7 +323,7 @@ arp -a</pre>
  <p>Đây là kết quả lần chạy gần nhất trên <code>127.0.0.1</code> (loopback). Hai kết nối TCP riêng dùng cổng trống do Windows cấp. Chỉ thay đổi cách bảo vệ HTTP và số cổng. Không có gói nào của thí nghiệm này phải đi qua router.</p>
  <div class="flex between"><div id="tryKeys">${keys(['HTTP','HTTPS'],0,'compare')}</div><small id="stamp"></small></div>
  <div id="run" aria-live="polite"></div>
- <div class="notice"><b>Tự gửi lần nữa.</b> Trong thư mục bài học, nhấp đúp <code>chay-lab.cmd</code>. Nhập tên không dấu như <code>con-meo</code>, rồi nhấn Enter. Mở lại Thực hành hoặc tải lại trang bằng Ctrl + R. Thử tìm <code>GET /con-meo</code> ở cả hai chế độ.</div>
+ ${NoiBai.download}<div class="notice"><b>Tự gửi lần nữa.</b> Trong thư mục bài học, nhấp đúp <code>chay-lab.cmd</code>. Nhập tên không dấu như <code>con-meo</code>, rồi nhấn Enter. Mở lại Thực hành hoặc tải lại trang bằng Ctrl + R. Thử tìm <code>GET /con-meo</code> ở cả hai chế độ.</div>
  <details><summary>Chương trình đã đo những gì?</summary>
  <p>Chương trình Python tạo máy khách và máy chủ tạm trên cùng máy. Nó ghi đúng các byte của yêu cầu mà máy khách chuyển cho TCP và những gì ứng dụng máy chủ nhận. Không ghi phần đầu IP, TCP hay bắt tay TLS ở đây. Để xem khung trọn vẹn, vào ${link('goi','Soi gói tin')}.</p>
  <p>HTTPS dùng TLS 1.3 với chứng chỉ localhost tạm chỉ được chương trình tin cậy. Không thay đổi kho chứng chỉ hệ thống. Khóa tạm không đi vào kết quả. Chương trình đóng dịch vụ sau hai lượt, chỉ ghi đè kết quả của chính bài thử trong <code>ket-qua.js</code>.</p>
@@ -415,13 +416,15 @@ function sources(){
 }
 function render(){
  pause();observer?.disconnect();NetPlus.stop();
- let key=location.hash.substring(1);
+ let [key,pos]=location.hash.slice(1).split('~')[0].split('/');
+ pos=/^\d{1,3}$/.test(pos)?Math.max(0,+pos-1):0;
  let idx=lessons.findIndex(([id])=>id===key);if(idx<0)idx=0;
  current=lessons[idx][0];
  document.querySelectorAll('aside a').forEach(a=>{if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const view={di:journey,do:gear,osi,goi:inspect,thu:lab,web:website,http:httpLesson,cum:servers,phien:Phien.authLesson,dong:ToanTrinh.page,labnet:BanMang.page,network:NetPlus.plan,thi:NetPlus.exam,quiz,nguon:sources}[current];
- $('main').innerHTML=`<div class="eyebrow">${idx===totalLessons?'Phụ lục':'Bài '+number(idx+1)+' / '+number(totalLessons)+' · '+lessons[idx][1]}</div>${view()}<div class="foot">${idx?link(lessons[idx-1][0],'← '+lessons[idx-1][1]):link('goi','Xem ngay gói số 4')}${idx<totalLessons-1?`<a class="action" href="#${lessons[idx+1][0]}">Bài ${number(idx+2)} · ${lessons[idx+1][1]} →</a>`:link('di','Về hành trình →')}</div>`;
- if(idx===0){show(slide);observer=new ResizeObserver(draw);observer.observe($('scene'))}
+ $('main').innerHTML=`<div class="eyebrow">${idx===totalLessons?'Phụ lục':'Bài '+number(idx+1)+' / '+number(totalLessons)+' · '+lessons[idx][1]}</div>${NoiBai.back()}${current==='quiz'?'<div id="casework" class="gap"></div>':''}${view()}${idx<totalLessons?NoiBai.bridge(idx):''}<div class="foot">${idx?link(lessons[idx-1][0],'← '+lessons[idx-1][1]):link('goi','Xem ngay gói số 4')}${idx<totalLessons-1?`<a class="action" href="#${lessons[idx+1][0]}">Bài ${number(idx+2)} · ${lessons[idx+1][1]} →</a>`:link('di','Về hành trình →')}</div>`;
+ NoiBai.update();
+ if(idx===0){show(pos);observer=new ResizeObserver(draw);observer.observe($('scene'))}
  if(idx===1){pic(0);proxy(0)}
  if(idx===2){layer(0);loss(0)}
  if(idx===3)packet(4);
@@ -430,11 +433,11 @@ function render(){
  if(current==='http'){QuanMay.mount($('offlineHttp'),'http');group(1)}
  if(current==='cum'){QuanMay.mount($('offlineCluster'),'cluster');role(2);replicate('reset')}
  if(current==='phien')Phien.mount($('authLab'));
- if(current==='dong')ToanTrinh.step();
+ if(current==='dong')ToanTrinh.step(pos);
  if(current==='labnet')BanMang.start();
  if(current==='network')NetPlus.select();
  if(current==='thi')NetPlus.resume();
- if(current==='quiz')test();
+ if(current==='quiz'){test();lienPhong()}
  window.scrollTo(0,0)
 }
 document.querySelector('nav').innerHTML=lessons.slice(0,totalLessons).map(([id,name],i)=>`<a href="#${id}"><span>${number(i+1)}</span>${name}</a>`).join('');

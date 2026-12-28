@@ -45,7 +45,7 @@
   append('Đọc hết','Bộ đệm trống trở lại','Ứng dụng có thể đọc thành nhiều lượt tùy ý. TCP giao một luồng byte, ranh giới mỗi lần đọc không cần trùng ranh giới các segment.','·','—',5001);
   return steps;
  }
- add({id:'byte',name:'Mất gói TCP',title:'Vì sao ACK đứng yên rồi nhảy vọt?',label:'TCP · A gửi 4.000 byte',ends:[[0,'Máy A','Bên gửi'],[3,'Máy B','Bên nhận']],
+ add({id:'byte',name:'Mất gói TCP',title:'Vì sao ACK đứng yên rồi nhảy vọt?',label:'Thí nghiệm 1 · 4 × 1.000 byte',ends:[[0,'Máy A','Bên gửi'],[3,'Máy B','Bên nhận']],
   lead:'Chọn đoạn bị mất. Theo dõi từng ô ở máy nhận và so sánh dữ liệu đã đến với dữ liệu mà ứng dụng được phép đọc.',
   cases:['Giao đủ','Mất đoạn 1','Mất đoạn 2','Mất đoạn 3','Mất đoạn 4'],build:buffers,
   notes:[['Điều gì giới hạn cửa sổ trượt?', 'rwnd do bên nhận quảng bá để tránh tràn bộ đệm. cwnd do bên gửi duy trì theo tình trạng mạng. Với mô hình đơn giản, lượng có thể gửi thêm xấp xỉ max(0, min(rwnd, cwnd) − lượng đang chờ ACK). Khi ACK tiến lên, mép trái của cửa sổ cũng tiến. Điều khiển tắc nghẽn có thể giảm cwnd khi mất gói.'],
@@ -56,10 +56,11 @@
   el.innerHTML=`<h2>Thử bỏ một đoạn</h2><p>Kéo một đoạn xuống vùng nét đứt hoặc bấm vào đoạn đó. Mô phỏng sẽ dừng ngay lúc mất. Bấm Tiếp để xem B xử lý.</p>
     <div class="keys gap">${[1,2,3,4].map(i=>`<button draggable="true" data-piece="${i}">Đoạn ${i} · ${offset(i-1)}</button>`).join('')}</div>
     <div id="drop" class="gap">Thả đoạn bị mất vào đây</div>
-    <h3 class="gap">Tính dung lượng gửi thêm</h3>
+    <h3 class="gap">Thí nghiệm 2 · Còn gửi được bao nhiêu?</h3>
     <div class="split gap"><label>rwnd tại máy nhận<input type="range" min="0" max="8000" step="1000" value="4000"></label>
     <label>cwnd tại máy gửi<input type="range" min="1000" max="8000" step="1000" value="6000"></label></div>
-    <div id="windowDemo" class="gap"></div>`;
+    <label>Đã gửi, đang chờ ACK<input type="range" min="0" max="8000" step="1000" value="2000"></label>
+    <div id="windowDemo"  class="gap"></div>`;
   const drop=el.querySelector('#drop'),ranges=el.querySelectorAll('input');
   let dragging;
   const choose=n=>{simulate(n,2*n-1);document.getElementById('stage').scrollIntoView({block:'start'})};
@@ -72,8 +73,11 @@
   drop.ondragleave=()=>drop.className='gap';
   drop.ondrop=e=>{e.preventDefault();if(dragging)choose(dragging)};
   function update(){
-   const [a,b]=Array.from(ranges,r=>+r.value);
-   el.querySelector('#windowDemo').innerHTML=cards([['rwnd',a+' B'],['cwnd',b+' B'],['Có thể gửi thêm',Math.max(0,Math.min(a,b)-2000)+' B','live']])+'Ví dụ riêng với 2.000 byte đang chờ ACK. Giảm một cửa sổ để thấy giới hạn thay đổi.';
+   const [a,b,pending]=Array.from(ranges,r=>+r.value);
+   const left=Math.max(0,Math.min(a,b)-pending);
+   el.querySelector('#windowDemo').innerHTML=cards([['rwnd',a+' B'],['cwnd',b+' B'],['Có thể gửi thêm',left+' B','live']])+`<p>Đang chờ ${pending} B. Lấy cửa sổ nhỏ hơn trừ số byte đang chờ, chặn dưới ở 0. Còn gửi được ${left/1000} đoạn 1.000 B nếu có đủ dữ liệu.</p>
+    ${cards(Array.from({length:8},(_,i)=>['Đoạn '+(i+1),i*1000<pending?'Chờ ACK':i*1000<pending+left?'Gửi thêm':'Chờ cửa sổ',i*1000<pending?'wait':i*1000<pending+left?'live':'']))}
+    <p>Thanh trượt chỉ tác động tới bảng này. Với đoạn 500 B trong <a href="phong-lab.html#tang">lab tầng</a>, cùng ngân sách cho phép ${left/500} đoạn đầy.</p>`;
   }
   el.oninput=update;update();
  };
@@ -87,9 +91,10 @@
    ['Máy chủ tạo socket, bind địa chỉ cục bộ và listen trên TCP 443. Socket L chờ yêu cầu mở kết nối.',
    'Khi TCP đã thiết lập kết nối, accept trả cho ứng dụng socket S4. L vẫn lắng nghe.',
    'Cùng IP công cộng nhưng cổng đầu xa 62002 khác 62001. Server nhận thêm S5. Hai socket cùng cổng cục bộ không xung đột.',
-   'Dữ liệu từ 198.51.100.7:62002 thuộc S5. Server đọc và trả lời qua socket đã kết nối, không đọc HTTP từ L.'][i],
-   [['Cổng cục bộ',443],['Số kết nối',Math.min(i,2)]],i===0?'·':'>',
-   table(['Socket','Cổng','Đầu xa','Trạng thái'],serverSockets.slice(0,i+1),Math.min(i,2))));
+   'Dữ liệu từ 198.51.100.7:62002 thuộc S5. Segment đã vào đệm. recv() đọc cục bộ, sau đó server trả lời qua socket đã kết nối, không đọc HTTP từ L.'][i],
+   [['Cổng cục bộ',443],['Số kết nối',Math.min(i,2)]],i===0||i===3?'·':'>',
+   table(['Socket','Cổng','Đầu xa','Trạng thái'],serverSockets.slice(0,i+1),Math.min(i,2)),
+   [[0,i>=2?'Máy B':i?'Máy A':'Client',i?serverSockets[Math.min(i,2)][2]:'Sau PAT'],[3,'Máy chủ','203.0.113.8:443']]));
   const n=m?2:0,pid=m?2300:1200,app=m?'Ứng dụng chat':'Chrome',addr=m?'203.0.113.9':'203.0.113.8';
   const active=sockets(n);
   const peers=[[0,'Máy A','192.168.1.20'],[3,'Máy chủ',addr]];

@@ -48,7 +48,7 @@ function examStart(){
  return s
 }
 const tasks=[
- ['Đặt PC-An đúng VLAN, bảo đảm HTTPS hợp lệ.',s=>s.vlan===10&&s.ip&&s.dhcp&&s.acl&&s.tls&&!s.waf&&s.dns],
+ ['Đặt PC-An đúng VLAN, bảo đảm HTTPS hợp lệ.',s=>O.request(s,'web').steps.some(r=>r.id==='lb'&&r.ok)],
  ['Khôi phục cả hai nguồn và mảng RAID 5 đủ 6 TB.',s=>s.psu===2&&s.power.every(Boolean)&&s.level==='5'&&O.raid(s).size===6&&!O.raid(s).n&&O.raid(s).available],
  ['Khôi phục listener web01 và quyền đọc tệp tĩnh theo mẫu mặc định.',s=>s.h[0].port===8080&&s.h[0].label&&s.h[0].perm==='644'&&s.h[0].owner==='root'],
  ['Tăng /var trên web01 thêm đúng 4 GiB và giữ dữ liệu.',s=>s.h[0].vol===20&&s.h[0].fs===20&&s.h[0].used===16],

@@ -255,7 +255,7 @@ views.web=()=>{
    add('CDN','QUIC và TLS 1.3','Trình duyệt đã học h3 qua Alt-Svc. QUIC chạy trên UDP và tích hợp bắt tay TLS, không có SYN của TCP. Mô hình giả định UDP tới được.','UDP → 443\nQUIC Initial · ClientHello, ALPN h3\nHandshake → 1-RTT');
   }else{
    add('CDN','Mở TCP','SYN và SYN, ACK xác nhận số thứ tự ban đầu. Cửa sổ nhận giới hạn lượng dữ liệu có thể gửi chưa được xác nhận.','TCP 51514 → 443  SYN seq=1000\n443 → 51514  SYN ACK seq=7000 ack=1001\n51514 → 443  ACK ack=7001');
-   add('CDN','TLS 1.3 và ALPN','ClientHello đề nghị các giao thức. Sau ServerHello, phần tiếp theo của bắt tay được bảo vệ. Trình duyệt kiểm tra tên, chuỗi chứng chỉ và hạn. Phiên này kết thúc TLS ở CDN.','ClientHello · SNI may.test\nServerHello → EncryptedExtensions\nCertificate → CertificateVerify → Finished\nClient Finished · ALPN '+(h==='1'?'http/1.1':'h2'));
+   add('CDN','TLS 1.3 và ALPN','ClientHello đề nghị các giao thức. Sau ServerHello, phần tiếp theo của bắt tay được bảo vệ. Trình duyệt kiểm tra tên, chuỗi chứng chỉ và hạn. Phiên này kết thúc TLS ở CDN.','ClientHello · SNI may.test · ALPN đề nghị '+(h==='1'?'http/1.1':'h2, http/1.1')+'\nServerHello → EncryptedExtensions · ALPN đã chọn '+(h==='1'?'http/1.1':'h2')+'\nCertificate → CertificateVerify → Finished\nClient Finished');
   }
   if(!hit){
    add('CDN','Nhận yêu cầu tài liệu','Dữ liệu HTTP chỉ được đọc sau giải mã ở hai đầu kênh. Bên dưới là biểu diễn logic, HTTP/2 và HTTP/3 không gửi dòng văn bản như HTTP/1.1.',(h==='1'?'GET /menu HTTP/1.1\nHost: may.test':':method GET\n:scheme https\n:authority may.test\n:path /menu')+(validate?'\nIf-None-Match: "menu-v1"':''));
@@ -268,8 +268,13 @@ views.web=()=>{
    if(version==='3')alt=true;
   }
   const loaded=hit||validate||ok;
+  // Cùng một danh sách cho cả dòng sự kiện và biểu đồ trên kết nối mới.
+  const assets=loaded?['app.css','ly.svg','app.js'].map((name,j)=>{
+   const n=j+(hit?0:1);
+   return {name,id:h==='1'?j+1:'ID '+(quic?4*n:2*n+1)};
+  }):[];
   if(loaded){
-   add('Trình duyệt','Tải CSS, JS và ảnh','Parser dựng DOM từ HTML và tìm tài nguyên. CSS xây CSSOM, script defer chờ HTML phân tích xong. JavaScript gọi API lấy thông tin riêng.','GET /app.css\nGET /ly.svg\nGET /app.js');
+   add('Trình duyệt','Tải CSS, JS và ảnh','Parser dựng DOM từ HTML và tìm tài nguyên. CSS xây CSSOM, script defer chờ HTML phân tích xong. JavaScript gọi API lấy thông tin riêng.',assets.map(a=>'GET /'+a.name+' · '+a.id).join('\n'));
    add('Proxy','Cân bằng tải tới '+(ok?node:'cụm lỗi'),'Bài giả định một node phục vụ API cho mỗi lượt. Load balancer bỏ qua node nghỉ. Phiên được tạo ở A, dữ liệu có thể ở kho dùng chung.','GET /api/me\n'+(session?'Cookie: sid=lab-demo':'Không có Cookie')+'\nCache-Control: no-store');
    add('Ứng dụng','API trả '+api,!ok?'Không có node để phục vụ.':!session?'Thiếu cookie phiên.':allowed?'Node đọc được phiên, trả dữ liệu của An.':'Node B không đọc được phiên cục bộ của A.',proto+' '+api+'\n'+(api===200?'{"user":"An"}':api===401?'{"error":"login required"}':'{"error":"unavailable"}'));
    add('Trình duyệt','Hiển thị và tương tác','Trình duyệt tính style, bố cục, vẽ rồi tổng hợp lớp. Một tài liệu 200 vẫn có thể hiển thị trạng thái đăng xuất nếu API trả 401.',api===200?'Quán Mây · Xin chào An':api===401?'Quán Mây · Đăng nhập':'Quán Mây · Tạm thời không tải được hồ sơ')
@@ -278,7 +283,8 @@ views.web=()=>{
   $('webSummary').innerHTML=tip(`<b>Lượt ${turn} · ${proto}</b> · ${hit?'HTML từ cache':validate?'HTML 304':loaded?'HTML 200':'HTML 503'}${loaded?' · API '+api:''}. ${version==='3'&&h==='2'?'Bấm Tải lại để thử h3 sau khi đã nhận Alt-Svc.':''}`,loaded&&api===200?'good':'bad');
   $('webList').innerHTML=stages.map((a,j)=>`<button data-step="${j}" class="spread"><span>${j+1}. ${a[1]}</span><small>${a[0]}</small></button>`).join('');
   $('journey').innerHTML=[...new Set(stages.map(a=>a[0]))].map(t=>`<button data-station="${t}">${t}</button>`).join('<span>→</span>');
-  $('waterfall').innerHTML=['app.css','ly.svg','app.js'].map((n,j)=>`<div class="pair" style="grid-template-columns:80px 1fr;margin-bottom:6px"><b>${n}</b><span style="background:#edf3f2;border-radius:5px"><span style="display:block;background:#127969;color:white;text-align:center;border-radius:5px;width:${[31,44,25][j]}%;margin-left:${h==='1'?[0,31,75][j]:0}%">${h==='1'?j+1:'ID '+(quic?4*j:2*j+1)}</span></span></div>`).join('')+tip(h==='1'?'Một yêu cầu sau khi yêu cầu trước trả xong trong ví dụ tuần tự.':quic?'QUIC có các stream độc lập. Mất dữ liệu một stream không bắt buộc chặn việc giao dữ liệu đúng thứ tự ở stream khác.':'HTTP/2 ghép nhiều stream trên cùng TCP. Thiếu một đoạn TCP có thể làm các stream khác cùng phải chờ.');
+  $('waterfall').innerHTML=!assets.length?tip('Không phát sinh yêu cầu tài nguyên. Trang lỗi 503 này không có CSS, ảnh hay JS riêng.'):
+   tip('Chỉ vẽ ba tài nguyên tĩnh do CDN phục vụ, giả định chưa lưu chúng. '+(hit?'HTML lấy từ cache.':'Tài liệu đã dùng lượt đầu trên kết nối này.'))+assets.map(({name:n,id},j)=>`<div class="pair" style="grid-template-columns:80px 1fr;margin-bottom:6px"><b>${n}</b><span style="background:#edf3f2;border-radius:5px"><span style="display:block;background:#127969;color:white;text-align:center;border-radius:5px;width:${[31,44,25][j]}%;margin-left:${h==='1'?[0,31,75][j]:0}%">${id}</span></span></div>`).join('')+tip(h==='1'?'Một yêu cầu sau khi yêu cầu trước trả xong trong ví dụ tuần tự.':quic?'QUIC có các stream độc lập. Mất dữ liệu một stream không bắt buộc chặn việc giao dữ liệu đúng thứ tự ở stream khác.':'HTTP/2 ghép nhiều stream trên cùng TCP. Thiếu một đoạn TCP có thể làm các stream khác cùng phải chờ.');
   $('seek').max=stages.length-1;show(0)
  }
  const reset=()=>{turn=0;alt=false;cache=false;run()};
@@ -290,6 +296,10 @@ views.web=()=>{
   if(step!==undefined)show(+step);if(station)show(stages.findIndex(t=>t[0]===station));
   if(a==='again')run();if(a==='clear')reset();if(a==='last')show(stages.length-1);if(a==='next')show(i+1);if(a==='prev')show(i-1)
  };
+ if(new URLSearchParams(location.search).get('ca')==='may'){
+  $('httpVer').value='2';$('nodeDown').value='down';$('balance').value='local';
+  main.insertAdjacentHTML('afterbegin',tip('Ca liên phòng · Phiên của An tạo tại A. Đọc lần tải đầu rồi thử chuyển kho phiên sang dùng chung.'));
+ }
  run();quiz('quiz',[
   ['Khi dùng HTTP/3, lớp vận chuyển nền của QUIC trong bài là gì?',['TCP','UDP','ARP'],1,'QUIC đảm nhiệm nhiều tính năng vận chuyển trên UDP.'],
   ['HTML 200 nhưng API 401. Kiểm tra gì trước?',['Thay dây','Cookie và kho phiên','Đổi MTU'],1,'API đã trả lời, nên kiểm tra thông tin xác thực và cách các backend chia sẻ trạng thái.']

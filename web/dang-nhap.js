@@ -63,7 +63,7 @@ const Phien = (()=>{
    <small>Thông điệp rút gọn. Mã bí mật và phần định danh đường dẫn đã ẩn. Nút A, B hoặc C trong đường dẫn giúp bạn chủ động chọn nơi nhận thay cho vòng chia tải.</small>
    <details open><summary>Lịch sử 6 lượt gần nhất</summary><ul class="log-rows"></ul></details>
    </section>
-   <div class="notice">${live?'Mở F12 → Network, rồi bấm Đăng nhập ở A và Xem tôi ở B.':'Để quan sát HTTP thật, nhấp đúp <code>chay-dang-nhap.cmd</code> trong thư mục bài học. Mở F12 → Network trước khi đăng nhập.'} Tìm <b>Set-Cookie</b> ở phản hồi login và <b>Cookie</b> ở yêu cầu me. Trong chế độ JWT, tìm <b>Authorization</b>. Xem <b>X-Node</b> và <b>X-Backend-Port</b>. Đừng chia sẻ giá trị cookie hay token.</div>
+   ${live?'':NoiBai.download}<div class="notice">${live?'Mở F12 → Network, rồi bấm Đăng nhập ở A và Xem tôi ở B.':'Để quan sát HTTP thật, nhấp đúp <code>chay-dang-nhap.cmd</code> trong thư mục bài học. Mở F12 → Network trước khi đăng nhập.'} Tìm <b>Set-Cookie</b> ở phản hồi login và <b>Cookie</b> ở yêu cầu me. Trong chế độ JWT, tìm <b>Authorization</b>. Xem <b>X-Node</b> và <b>X-Backend-Port</b>. Đừng chia sẻ giá trị cookie hay token.</div>
    <p class="muted">Phòng thực hành dùng HTTP trên 127.0.0.1, cookie HttpOnly, SameSite=Strict, đường dẫn riêng và không đặt Secure. Chỉ dùng nhân vật hư cấu. Khi triển khai thật, dùng HTTPS và cookie Secure. A, B và C ở các cổng khác nhau của cùng một máy. Không có mật khẩu thật hay thao tác với tài khoản của bạn.</p>${learn}`;
   function figure(node='',seen=false){
     const jwt=selected===2;

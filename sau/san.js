@@ -24,13 +24,14 @@ const ChuyenSau = (() => {
       <small>${({out:a[1]+' → '+b[1],in:b[1]+' → '+a[1],both:'Hai đầu',lost:'Mất trên đường',fail:'Dừng tại đây',local:'Xử lý tại chỗ'})[way]}</small></div>
       ${point(...b)}</div>`;
   }
-  let lesson,index,steps,timer;
+  let lesson,index,steps,timer,mode;
   function stop(){
     clearInterval(timer); timer=null;
     if($('auto')) $('auto').textContent='▷ Tự chạy';
   }
   function show(i) {
     index=i;
+    NoiBai.save([lesson.id,mode,i+1].join('/'));
     const s=steps[i];
     if(i===steps.length-1)stop();
     $('meter').textContent=`Bước ${num(i+1)} / ${num(steps.length)}`;
@@ -43,7 +44,7 @@ const ChuyenSau = (() => {
     });
     $('stage').innerHTML=diagram(s)+s.extra;
     $('story').innerHTML=`<div><div class="eyebrow">${s.dir==='!'?'Cần kiểm tra':lesson.name}</div><h2>${s.title}</h2><p>${s.body}</p>
-      ${s.link?`<p><a href="#${s.link}">Xem bài ${lessons.find(l=>l.id===s.link).name} →</a></p>`:''}</div>
+      ${s.link?`<p><a href="#${s.link}${s.at?'/'+s.at:''}~${NoiBai.path('s')}">Xem bài ${lessons.find(l=>l.id===s.link).name} →</a></p>`:''}${lesson.id==='di'&&i===7?'<a href="index.html#goi">So sánh số tương đối ở C04 →</a>':''}</div>
       <div class="readout">${s.fields.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>`;
     $('trace')?.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
   }
@@ -72,8 +73,8 @@ const ChuyenSau = (() => {
   }
   function simulate(m,i=0) {
     stop();
-    steps=lesson.build(m);
-    $('url').textContent=lesson.id==='matma'?['http://hoc.test/chao','https://hoc.test/chao','Công cụ mật mã'][m]:lesson.label||'https://hoc.test/chao';
+    mode=m;steps=lesson.build(m);
+    $('url').textContent=lesson.id==='tcp'&&m===3?'HTTPS · 51514 ↔ 443':lesson.id==='matma'?['http://hoc.test/chao','https://hoc.test/chao','Công cụ mật mã'][m]:lesson.label||'https://hoc.test/chao';
     trace();
     $('modes').querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',j===m));
     $('track').innerHTML=steps.map((s,j)=>`<button data-at="${j}" aria-label="Bước ${j+1}. ${esc(s.title)}" title="${esc(s.title)}"></button>`).join('');
@@ -82,7 +83,8 @@ const ChuyenSau = (() => {
   }
   function open() {
     stop();
-    const n=Math.max(0,lessons.findIndex(l=>l.id===location.hash.slice(1)));
+    const [key,m,p]=location.hash.slice(1).split('~')[0].split('/');
+    const n=Math.max(0,lessons.findIndex(l=>l.id===key));
     lesson=lessons[n];
     const {id,name,title,lead,cases=[],notes,quiz,refs}=lesson;
     document.title=name+' • Kết nối chuyên sâu';
@@ -90,7 +92,7 @@ const ChuyenSau = (() => {
     const [question,answers,correct,why]=quiz;
     const prev=lessons[n-1],next=lessons[n+1];
     $('main').innerHTML=`<div class="eyebrow">Kết nối chuyên sâu · ${num(n+1)} / ${lessons.length}</div>
-      <h1>${title}</h1><p class="intro">${lead}</p>
+      ${NoiBai.back()}<h1>${title}</h1><p class="intro">${lead}</p>
       <div class="stack">
         <section class="panel" aria-label="Mô phỏng từng bước">
           <div id="modes" class="keys">${cases.map((c,j)=>`<button data-case="${j}">${c}</button>`).join('')}</div>
@@ -109,6 +111,7 @@ const ChuyenSau = (() => {
         </section>
         ${['tcp','tls','khoa','byte','tab'].includes(id)?'<details><summary>Xem cả trình tự và chọn lượt cần soi</summary><div id="trace"></div></details>':''}
         <div id="try"></div>
+        ${NoiBai.returnLinks(n)}
         ${notes.map(([q,a])=>`<details><summary>${q}</summary><div class="gap">${a}</div></details>`).join('')}
         <section class="panel pad"><div class="eyebrow">Tự kiểm tra</div><h2>${question}</h2>
           <div class="keys gap" id="answers">${answers.map((a,j)=>`<button data-answer="${j}">${a}</button>`).join('')}</div>
@@ -116,7 +119,7 @@ const ChuyenSau = (() => {
         <div class="micro">Mô phỏng học tập · Tên miền và số liệu ví dụ · Đối chiếu ${refs.map(r=>`<a href="https://www.rfc-editor.org/rfc/rfc${r}.html">RFC ${r}</a>`).join(' · ')}</div>
       </div>
       <div class="foot">${prev?`<a href="#${prev.id}">← ${prev.name}</a>`:'<a href="index.html">← Bài cơ bản</a>'}
-      ${next?`<a href="#${next.id}">${next.name} →</a>`:'<a href="#di">Theo lại hành trình →</a>'}</div>`;
+      ${next?`<a href="#${next.id}">${next.name} →</a>`:NoiBai.exam}</div>`;
     $('prev').onclick=()=>seek(index-1);
     $('next').onclick=()=>seek((index+1)%steps.length);
     $('auto').onclick=play;
@@ -132,7 +135,7 @@ const ChuyenSau = (() => {
       $('answers').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
       $('result').innerHTML=`<div class="gap ${ok?'notice':'tip'}">${ok?'Đúng rồi. ':'Xem lại nhé. '}${why}</div>`;
     };
-    simulate(0);
+    simulate(/^\d+$/.test(m)&&+m<cases.length?+m:0,/^\d+$/.test(p)&&+p>0?+p-1:0);
     tools[id]?.($('try'),{simulate});
     window.scrollTo(0,0);
   }
