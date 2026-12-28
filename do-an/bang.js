@@ -69,6 +69,7 @@
    stop();
    const logs=current.events.map((e,j)=>({...e,j})).filter(e=>e.node===k);
    if(logs.length)show(logs.at(-1).j);
+   if(!logs.length)$('map').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.node===k));
    $('inspect').innerHTML=`<b>${nodes[k][0]}</b> · ${nodes[k][2]}${logs.map(e=>`<p>+${e.at} ms · ${e.text}</p>`).join('')||'<p>Không có sự kiện của nút này trong vết đang xem.</p>'}`;
  }
  const options=items=>'<option value="">Chọn…</option>'+items.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');

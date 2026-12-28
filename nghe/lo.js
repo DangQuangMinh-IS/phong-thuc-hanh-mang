@@ -25,7 +25,7 @@ window.Nghe=(()=>{
  function overview(host){
   host.innerHTML=`<div class="eyebrow">Từ mạng đến vận hành · 16 tuần</div><h1>Học theo đường đi của một đơn hàng</h1>
    <p class="intro">Theo An từ máy cá nhân tới Quán Mây. Mỗi chặng có một việc cần làm, một mô phỏng và một kết quả bạn có thể tự kiểm tra. Chỉ đánh dấu khi bạn giải thích lại được bằng số liệu.</p>
-   <div class="stack"><section class="panel pad stack"><div class="flex between"><b id="count"></b><a href="index.html#quiz">Kiểm tra liên phòng →</a></div>
+   <div class="stack"><section class="panel pad stack"><div class="flex between"><b id="count"></b><a href="index.html#quiz/1">Kiểm tra liên phòng →</a></div>
    <progress max="16" id="weeks" style="width:100%;accent-color:var(--sea)" aria-label="Số tuần đã hoàn thành"></progress>
    <div class="micro" id="saved">Dấu hoàn thành lưu trên trình duyệt này. Dùng dữ liệu thử và VM riêng cho bài cần máy thật.</div></section>
    <div class="notice"><a href="do-an.html">Đồ án Quán Mây · 12 ca xử lý sự cố →</a><p>Từ máy của An qua VLAN, DNS và CDN tới hai nhánh Nginx, API và kho dữ liệu. Chẩn đoán bằng log, sửa trong mô hình rồi nộp bằng chứng trước và sau.</p></div><details><summary>Đi từ 14 bài cơ bản sang 12 bài chuyên sâu</summary>

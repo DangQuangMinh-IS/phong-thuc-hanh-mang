@@ -29,7 +29,7 @@ const NoiBai=(()=>{
   ["record","Bản ghi TLS","C03, C04","phong-lab.html#goi"],
   ["phien","Khôi phục phiên","C09","index.html#phien"]];
  const num=i=>String(i+1).padStart(2,'0');
- const download=`<div class="notice"><a href="phong-thuc-hanh-mang.zip" download>Tải bộ thực hành (.zip) ↓</a>
+ const download=`<div class="notice"><a href="${location.protocol==='file:'?'https://dangquangminh-is.github.io/phong-thuc-hanh-mang/':''}phong-thuc-hanh-mang.zip" download>${location.protocol==='file:'?'Tải lại khi có mạng':'Tải bộ thực hành'} (.zip) ↓</a>
    <p>GitHub Pages hiển thị mẫu và mô phỏng. Trên Windows, giải nén toàn bộ rồi mở <code>index.html</code> ở thư mục gốc để học ngoại tuyến.</p>
    Muốn thử dịch vụ thật, cài Python 3 và chạy tệp .cmd tương ứng. Với web, dùng URL localhost do chương trình in ra. Mở trực tiếp HTML trong thư mục web sẽ thiếu API. Kết quả mới chỉ nằm trên máy bạn.</div>`;
  const parts=()=>location.hash.slice(1).split('~');

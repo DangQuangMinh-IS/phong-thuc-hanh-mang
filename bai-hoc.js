@@ -379,7 +379,8 @@ function quizTopic(i){
  questions=i?webQuestions:basics;qi=0;answers=[];markPressed('quizTopic',i);test();
 }
 function quiz(){
- return heading('Bạn đã hiểu đường đi của dữ liệu chưa?','Chọn một chủ đề và trả lời trước khi xem giải thích. Khi đổi chủ đề, phần đã chọn sẽ bắt đầu lại.')+`<div class="stack"><div id="quizTopic">${keys(['Mạng · 9 câu','Web và cụm server · 8 câu'],questions===basics?0:1,'quizTopic')}</div><section class="panel pad stack" id="test" aria-live="polite"></section></div>`;
+ const full=location.hash.startsWith('#quiz/1'),form='<div id="casework" class="gap"></div>';
+ return heading('Bạn đã hiểu đường đi của dữ liệu chưa?','Chọn câu hỏi theo chủ đề hoặc đối chiếu bằng chứng ở ca liên phòng. Khi đổi chủ đề, phần trắc nghiệm bắt đầu lại.')+`<div class="stack">${full?form:'<a href="#quiz/1">Làm ca liên phòng trước →</a>'}<div id="quizTopic">${keys(['Mạng · 9 câu','Web và cụm server · 8 câu'],questions===basics?0:1,'quizTopic')}</div><section class="panel pad stack" id="test" aria-live="polite"></section>${full?'':form}</div>`;
 }
 function test(){
  const count=answers.filter((x,i)=>x===questions[i][2]).length;
@@ -423,7 +424,7 @@ function render(){
  current=lessons[idx][0];
  document.querySelectorAll('aside a').forEach(a=>{if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const view={di:journey,do:gear,osi,goi:inspect,thu:lab,web:website,http:httpLesson,cum:servers,phien:Phien.authLesson,dong:ToanTrinh.page,labnet:BanMang.page,network:NetPlus.plan,thi:NetPlus.exam,quiz,nguon:sources}[current];
- $('main').innerHTML=`<div class="eyebrow">${idx===totalLessons?'Phụ lục':'Bài '+number(idx+1)+' / '+number(totalLessons)+' · '+lessons[idx][1]}</div>${NoiBai.back()}${current==='quiz'?'<div id="casework" class="gap"></div>':''}${view()}${idx<totalLessons?NoiBai.bridge(idx):''}<div class="foot">${idx?link(lessons[idx-1][0],'← '+lessons[idx-1][1]):link('goi','Xem ngay gói số 4')}${idx<totalLessons-1?`<a class="action" href="#${lessons[idx+1][0]}">Bài ${number(idx+2)} · ${lessons[idx+1][1]} →</a>`:link('di','Về hành trình →')}</div>`;
+ $('main').innerHTML=`<div class="eyebrow">${idx===totalLessons?'Phụ lục':'Bài '+number(idx+1)+' / '+number(totalLessons)+' · '+lessons[idx][1]}</div>${NoiBai.back()}${view()}${idx<totalLessons?NoiBai.bridge(idx):''}<div class="foot">${idx?link(lessons[idx-1][0],'← '+lessons[idx-1][1]):link('goi','Xem ngay gói số 4')}${idx<totalLessons-1?`<a class="action" href="#${lessons[idx+1][0]}">Bài ${number(idx+2)} · ${lessons[idx+1][1]} →</a>`:link('di','Về hành trình →')}</div>`;
  NoiBai.update();
  if(idx===0){show(pos);observer=new ResizeObserver(draw);observer.observe($('scene'))}
  if(idx===1){pic(0);proxy(0)}
