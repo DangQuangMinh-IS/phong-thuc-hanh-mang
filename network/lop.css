@@ -1,0 +1,50 @@
+.cfg-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}
+.cfg-fields label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.cfg-fields select{width:100%}
+.cfg-hops{display:flex;flex-wrap:wrap;gap:6px}
+.cfg-hops span{padding:9px 11px;flex:1 1 105px;border-radius:8px;text-align:center;background:#edf1f1;color:#536466;font-size:14px;font-weight:600}
+.cfg-hops .passed{background:#d9f3e6;color:#115c4c}
+.cfg-hops .cut{background:#ffead6;color:#8c3b15}
+@media(min-width:1101px){
+ nav{gap:2px}
+ nav a,.refLink{padding:8px 12px;font-size:14px}
+ .refLink{margin-top:10px}
+}
+aside .workshop{background:#e6f5ef;color:#086153;border:1px solid #acd7c8}
+aside .workshop:hover{background:#d6eee4}
+@media(min-width:1101px){aside{max-height:calc(100vh - 36px);overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:760px){
+ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav a{font-size:13px;line-height:1.3;padding:9px 4px;text-align:center}
+}
+.net-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(146px,100%),1fr));gap:8px}
+.net-domains button{display:grid;grid-template-rows:auto 1fr auto auto;text-align:left;padding:12px;align-items:start;justify-content:stretch;font-size:14px}
+.net-domains small{font-size:13px;font-weight:400}
+.net-domains progress,.net-score progress{display:block;width:100%;accent-color:var(--sea);height:9px}
+.net-strips,.net-numbers{display:flex;flex-wrap:wrap;gap:6px}
+.net-strips button,.net-numbers button{padding:7px 10px;font-size:14px;min-height:37px}
+.net-numbers button{min-width:42px}
+.net-numbers .filled:not([aria-pressed=true]){color:#1c544e;background:#d9eee5}
+.net-numbers button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sea)}
+.net-check{display:flex;gap:10px;align-items:center;cursor:pointer}
+.net-check input{width:20px;height:20px;accent-color:var(--sea);flex-shrink:0}
+.net-score,.net-port>div{display:grid;grid-template-columns:1.25fr 1fr minmax(42px,auto);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.net-port>div{grid-template-columns:.75fr 1fr 2fr}
+.net-form{display:grid;grid-template-columns:2fr .8fr 2fr auto;align-items:end;gap:12px}
+.net-form input,#choices select{display:block;width:100%;min-width:0;padding:10px 12px;border:1px solid #bed0cd;border-radius:9px;color:var(--ink);background:white;font:16px/1.4 "Segoe UI",sans-serif;margin-top:5px}
+#choices select{white-space:normal;height:auto}
+#choices label,.net-form label{font-weight:600}
+#choices label,#choices select{min-width:0}
+.bitline{display:flex;max-width:100%;font:clamp(11px,2.1vw,20px)/1.4 Consolas,monospace;letter-spacing:.1em}
+.bitline span{padding:6px 0;background:#d6eee7;color:#104a43}
+.bitline span+span{color:#854219;background:#ffe5aa}
+@media(max-width:760px){
+ .net-form{grid-template-columns:1.9fr 1fr}
+ .net-domains{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .net-score,.net-port>div{grid-template-columns:1fr 1fr;gap:5px}
+ .net-score b,.net-port>div span{grid-column:1/-1}
+ .net-form input{padding:10px 6px}
+ .net-numbers button{min-height:42px}
+ .bitline{letter-spacing:0}
+}
+@media(max-width:400px){.net-domains button{padding:9px;font-size:13px}.net-domains small{font-size:12px}}

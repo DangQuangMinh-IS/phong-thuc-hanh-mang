@@ -1,0 +1,79 @@
+/* Bảng HTTP dùng chung cho cả máy chủ cục bộ và bài mô phỏng. */
+body[data-quan]{margin:0;background:#f4f5ef;color:#1b3936;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+.may-page,.may-page *,.may-console,.may-console *{box-sizing:border-box}
+.may-page{width:min(990px,94%);margin:auto;padding:22px 0 54px}
+.may-bar,.may-head,.may-config{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.may-bar{margin-bottom:18px;font-size:14px}
+.may-bar strong{font-size:22px;letter-spacing:-.7px;color:#145d51}
+.may-cover{background:#f8e6c6;padding:20px clamp(16px,5vw,58px);display:flex;align-items:center;justify-content:space-between;border-radius:18px;color:#3c3024;gap:8px}
+.may-cover img{width:37%;height:auto;max-width:200px}
+.may-cover small{font-size:14px;font-weight:600;letter-spacing:.03em;color:#824626}
+.may-cover h1,.may-cover h3{font:700 clamp(26px,4vw,44px)/1.12 Georgia,serif;margin:6px 0}
+.may-cover p{font-size:18px;font-weight:700;color:#1a6759;margin:8px 0 0}
+.may-page .may-console,.may-page details{background:#fff;border:1px solid #d4dfda;border-radius:18px;margin:18px 0;padding:clamp(15px,3vw,28px)}
+.may-page summary{cursor:pointer;font-weight:650}
+.may-page li+li{margin-top:9px}
+.may-console{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.may-console h2,.may-console h3{margin:0;line-height:1.3;letter-spacing:-.02em}
+.may-console h2{font-size:22px}
+.may-console h3{font-size:17px}
+.may-mode{border-radius:7px;background:#e5f4ef;color:#146859;font-size:13px;font-weight:650;padding:5px 9px}
+.may-console button,.may-console select{cursor:pointer;background:#fff;border:1px solid #bdcecb;border-radius:10px;font:500 14px/1.3 "Segoe UI",Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;min-height:42px;color:#173c3c}
+.may-console button strong{font:700 14px Consolas,monospace;color:#146552}
+.may-console button:hover:not(:disabled),.may-actions button[aria-pressed=true]{border-color:#0c7562;background:#e3f6ed;box-shadow:inset 0 0 0 1px #0c7562;color:#16413a}
+.may-console button:disabled{cursor:wait}
+.may-actions{display:flex;flex-wrap:wrap;gap:7px}
+.may-config{font-size:14px;color:#455f5b}
+.may-config select{font-size:16px;margin-left:6px}
+.may-note,.may-node-caption{font-size:14px;color:#526762}
+.may-node-caption{margin-top:-7px}
+.may-console [data-info]{padding:12px 15px;background:#ecf5ef;border-radius:11px;overflow-wrap:anywhere}
+.may-console [data-info] b{color:#135848;margin-right:4px}
+.may-messages{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.may-messages section{display:grid;grid-template-rows:auto 1fr;min-width:0;gap:9px}
+.may-messages pre{font:14px/1.55 Consolas,monospace;border-radius:12px;color:#eafffb;background:#143736;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;margin:0;padding:15px}
+.may-messages section:nth-child(2) pre{background:#17354c;color:#eff8ff}
+.may-trace ol{list-style:none;margin:8px 0 0;padding:0}
+.may-trace li,.may-page .may-trace li+li{font:14px/1.5 Consolas,monospace;padding:7px 0;margin:0;color:#526762;border-top:1px solid #dae7e2;overflow-wrap:anywhere}
+.may-trace li:first-child{color:#0f564b;font-weight:700}
+.may-chart{display:grid;grid-template-columns:1fr 32px 1fr 2.35fr 1fr;align-items:center;background:#f3f8f5;border:1px solid #d7e8e0;padding:20px;border-radius:14px;text-align:center;gap:4px}
+.may-end{display:grid;gap:4px;font-size:15px;line-height:1.4;justify-items:center}
+.may-end span,.may-traffic{font-size:13px;color:#50665e}
+.may-end:before{content:"";display:block;width:34px;height:22px;border-radius:4px;border:2px solid #335e56;box-shadow:0 4px 0 -1px #568980;background:linear-gradient(135deg,#e4f4ee 65%,#b9ded3 66%);margin-bottom:5px}
+.may-end:nth-child(3):before{border-radius:6px;background:radial-gradient(circle at 6px 6px,#035648 1.7px,transparent 2px) 0 0/10px 11px,#bde3d3}
+.may-store:before{border-radius:50%/24%;height:31px;background:repeating-linear-gradient(#bad7e3 0 8px,#376483 8px 10px);box-shadow:none}
+.may-arrow{font:25px/1 monospace;color:#238071}
+.may-fork{display:flex;align-items:center}
+.may-fork:before,.may-fork:after{content:"";height:2px;background:#92b8ad;flex:1}
+.may-nodes{display:grid;width:84%;gap:7px;position:relative}
+.may-nodes:before{content:"";position:absolute;inset:15% 0;border:2px solid #92b8ad;border-radius:8px}
+.may-nodes button,.may-nodes button[aria-pressed=true]{position:relative;justify-content:start;margin:0 9%;gap:7px;z-index:1;box-shadow:none;background:white;color:#173c3c;border:1px solid #a8c4b9;padding:10px 9px;flex-wrap:wrap}
+.may-nodes button[aria-pressed=false]{background:#ebedec;color:#5f6969;border-style:dashed}
+.may-nodes button.may-chosen{border-color:#007662;box-shadow:inset 0 0 0 1px #007662;background:#d5f3e7}
+.may-nodes button.may-chosen:after{content:"←";color:#006853;position:absolute;right:-21px;top:calc(50% - 12px);font-size:18px}
+.may-traffic{margin-left:auto}
+.may-led{display:block;background:#128771;width:8px;height:8px;border-radius:50%}
+.may-nodes [aria-pressed=false] .may-led{background:#9b5a36}
+@media(max-width:760px){
+ .may-chart{grid-template-columns:1fr 1.2fr 1fr;gap:8px 4px;padding:12px 7px}
+ .may-end{font-size:13px}
+ .may-end span{font-size:12px}
+ .may-arrow{display:none}
+ .may-fork{grid-column:1/-1;grid-row:2}
+ .may-fork:before,.may-fork:after,.may-nodes:before{display:none}
+ .may-nodes{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .may-nodes button,.may-nodes button[aria-pressed=true]{margin:0;justify-content:center;gap:5px;padding:9px 4px}
+ .may-nodes button.may-chosen:after{content:"";display:none}
+ .may-traffic{width:100%;font-size:12px}
+ .may-messages{grid-template-columns:1fr}
+ .may-actions button{padding:9px 10px}
+}
+@media(max-width:420px){
+ .may-cover h1,.may-cover h3{font-size:24px}
+ .may-cover small,.may-bar span{font-size:12px}
+ .may-console h2{font-size:20px}
+ .may-head{align-items:flex-start}
+ .may-config label{display:flex;align-items:center;flex-wrap:wrap}
+ .may-end b{font-size:12px}
+ .may-led{display:none}
+}

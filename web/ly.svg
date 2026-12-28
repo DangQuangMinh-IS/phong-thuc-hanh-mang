@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 172" role="img" aria-labelledby="title">
+<title id="title">Cốc cà phê sữa với lớp bọt hình lá</title>
+<ellipse cx="110" cy="140" rx="90" ry="17" fill="#d5b588" opacity=".45"/>
+<ellipse cx="106" cy="128" rx="89" ry="24" fill="#e3c79c" stroke="#6d4737" stroke-width="2"/>
+<ellipse cx="106" cy="123" rx="89" ry="24" fill="#fff8e9" stroke="#6d4737" stroke-width="2"/>
+<ellipse cx="106" cy="122" rx="61" ry="15" fill="#d7b98e"/>
+<path d="M157 60 C210 32 211 107 154 104" fill="none" stroke="#55392a" stroke-width="16"/>
+<path d="M157 60 C210 32 211 107 154 104" fill="none" stroke="#83ad94" stroke-width="12"/>
+<path d="M41 54Q43 134 106 133Q168 133 169 54Z" fill="#277267" stroke="#55392a" stroke-width="2.5"/>
+<path d="M45 62Q51 118 100 121V130Q45 127 41 55" fill="#194d49"/>
+<path d="M148 85Q143 105 131 111" fill="none" stroke="#89bfaa" stroke-linecap="round" stroke-width="5"/>
+<ellipse cx="105" cy="53" rx="64" ry="26" fill="#fff5dd" stroke="#55392a" stroke-width="2.5"/>
+<ellipse cx="105" cy="54" rx="56" ry="20" fill="#904932"/>
+<ellipse cx="105" cy="57" rx="52" ry="17" fill="#c87a42"/>
+<path d="M104 69Q57 58 75 50Q78 61 102 63Q68 50 88 45Q88 53 103 57Q90 46 105 40Q119 46 106 57Q123 51 122 45Q143 50 108 63Q132 61 135 50Q156 58 106 69L104 73Z" fill="#fff2ce"/>
+<path d="M14 42Q8 28 23 26Q35 8 48 26Q63 26 60 38H14M166 22Q178 9 189 25Q203 24 205 34H174" fill="none" stroke="#fff8ec" stroke-linecap="round" stroke-width="3"/>
+<g stroke="#76432c" stroke-width="2"><ellipse cx="163" cy="144" rx="10" ry="6" fill="#9f6347" transform="rotate(-20 163 144)"/><path d="M154 146q12 3 18-6" fill="none"/>
+<ellipse cx="188" cy="137" rx="6" ry="10" fill="#a96840" transform="rotate(34 188 137)"/><path d="M184 145q8-3 9-16" fill="none"/></g>
+</svg>

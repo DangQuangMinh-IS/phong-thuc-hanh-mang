@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Xưởng mạng · Phòng thực hành mạng</title>
+<link rel="stylesheet" href="network/xuong.css">
+<link rel="stylesheet" href="network/bang.css">
+<script defer src="network/mo-rong.js"></script>
+<script defer src="network/mach.js"></script>
+<script defer src="network/lenh.js"></script>
+<script defer src="network/bang.js"></script>
+<script defer src="network/xuong.js"></script>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand"><a href="index.html#labnet" aria-label="Về bài học" title="Về bài học">←</a><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123e3b"/><path d="M10 23 18 10 26 23Z" stroke="#a9f0cf" fill="none" stroke-width="2"/><g fill="#a9f0cf" stroke="#123e3b" stroke-width="1.4"><circle cx="10" cy="23" r="4.4"/><circle cx="26" cy="23" r="4.4"/><circle cx="18" cy="10" r="4.4"/></g></svg><h1>Xưởng mạng</h1></div>
+ <div class="projects">
+   <label class="sr" for="sample">Chọn mạng mẫu</label><select id="sample"></select>
+   <button id="restart" title="Khôi phục mẫu đang chọn" aria-label="Khôi phục mẫu đang chọn">↻</button>
+   <button id="new">＋ Bàn trống</button>
+ </div>
+ <div class="files">
+   <button id="import">Mở tệp</button><input type="file" id="file" accept=".json,application/json" hidden>
+   <button id="export">Lưu tệp</button><button id="help" class="dark">Hướng dẫn</button>
+ </div>
+</div></header>
+<main>
+ <div class="mission"><div><b id="taskName"></b> <span id="goal"></span></div><small id="saved"></small></div>
+ <section class="probar" aria-label="Công cụ quản trị">
+  <button id="launchAdmin"><span>⚙</span> Quản trị</button>
+  <button id="launchCli"><span>&gt;_</span> CLI</button>
+  <button id="launchDiff">⇄ So sánh</button>
+  <a href="phong-lab.html#goi" target="_blank" rel="noopener">Dựng gói ↗</a>
+  <a href="van-hanh.html" target="_blank" rel="noopener">Quản trị hệ thống ↗</a>
+  <a href="thuat-ngu.html">Từ điển ↗</a>
+  <div class="quickLabs"><small>Thử nhanh</small><button data-preset="home">Modem</button><button data-preset="tree">STP</button><button data-preset="filter">Firewall</button><button data-preset="proxy">TLS &amp; proxy</button><button data-preset="publish">DNAT</button></div>
+ </section>
+ <details id="labCoach" hidden><summary></summary><div id="coachText"></div></details>
+ <div class="layout">
+  <section class="desk box">
+   <div class="toolbar">
+    <div class="palette" id="palette" aria-label="Kéo thiết bị vào bàn"></div>
+    <div class="tools">
+     <button id="cable" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v6h6V2M5 2v3m2-3v3M6 8v6c0 5 12 5 12 0v-3m-3-6v6h6V5m-4 0v3m2-3v3"/></svg>Nối dây</button>
+     <button id="undo" class="sq" aria-label="Hoàn tác" title="Hoàn tác (Ctrl+Z)">↶</button><button id="redo" class="sq" aria-label="Làm lại" title="Làm lại (Ctrl+Y)">↷</button>
+    </div>
+   </div>
+   <div id="board" aria-label="Sơ đồ mạng">
+    <div id="world">
+      <svg id="lines" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 1840" width="3840" height="1840"></svg>
+      <div id="devices"></div>
+      <svg id="animate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 1840" width="3840" height="1840"></svg>
+    </div>
+    <div id="empty"><b>Bắt đầu một mạng mới</b><span>Kéo máy tính và switch từ thanh trên xuống đây.</span></div>
+    <span id="count"></span>
+    <div class="viewbar"><button id="plabel" aria-pressed="false">Tên cổng</button><button id="minus" aria-label="Thu nhỏ">−</button><button id="fit" title="Vừa sơ đồ">Vừa</button><button id="plus" aria-label="Phóng to">＋</button></div>
+    <div id="note" role="status"></div>
+   </div>
+   <div class="simform">
+     <label>Nguồn<select id="source"></select></label>
+     <label>Phép thử<select id="mode"><option value="ping">Ping</option><option value="dhcp">Xin IP · DHCP</option><option value="dns">Tra DNS</option><option value="web">Mở web</option><option value="https">HTTPS</option></select></label>
+     <label class="target">IP hoặc tên đích<input id="target" maxlength="150" list="addresses" spellcheck="false" autocomplete="off"><datalist id="addresses"></datalist></label>
+     <button id="run" class="run">▶ Chạy</button>
+   </div>
+   <div class="transport">
+    <button id="back" title="Lùi một bước">← Lùi</button><button id="step">Từng bước →</button>
+    <button id="last" title="Xem ngay kết quả cuối">Kết quả</button>
+    <input id="scrub" aria-label="Tua đến bước" type="range" min="0" max="0" value="0">
+    <output id="progress">0 / 0</output>
+    <select id="speed" aria-label="Tốc độ phát"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+   </div>
+   <div id="narrate" role="status"></div>
+  </section>
+  <aside class="box">
+    <div class="tabs"><button id="configTab" aria-pressed="true">Cấu hình</button><button id="packetTab" aria-pressed="false">Gói tin</button></div>
+    <div id="inspector"></div>
+  </aside>
+ </div>
+ <section class="box history">
+  <div class="historyhead"><h2>Nhật ký gói tin</h2><span class="muted">Chọn một lượt để xem lại trên sơ đồ</span><button id="clean">Xóa lượt chạy</button></div>
+  <div id="log"></div>
+ </section>
+ <footer>Mô phỏng Ethernet và IPv4 ngoại tuyến · <a href="index.html#labnet">Lab chia mạng</a> · <a href="index.html#network">Ôn Network+</a></footer>
+</main>
+<dialog id="consoleBox" aria-label="Bàn quản trị"></dialog>
+<dialog id="diffBox" aria-label="So sánh hai lần chạy"></dialog>
+<dialog id="join"><form id="joinForm"><div class="row apart"><h2>Nối cáp Ethernet</h2><button type="button" class="sq" id="closeJoin" aria-label="Đóng">×</button></div>
+ <p>Mỗi cổng chỉ gắn được một dây. Cổng đang bận sẽ bị khóa.</p>
+ <div id="ends"></div><p class="small" id="joinHint"></p>
+ <button class="run wide" id="confirmJoin">Nối hai cổng</button></form></dialog>
+<dialog id="guide">
+ <div class="row apart"><h2>Dựng mạng đầu tiên</h2><button class="sq" id="closeHelp" aria-label="Đóng">×</button></div>
+ <ol>
+  <li>Chọn <b>Bàn trống</b>, kéo hai máy tính và một switch vào vùng chấm. Bạn cũng có thể bấm biểu tượng để thêm. Kéo nền để di chuyển, bấm <b>Vừa</b> để xem toàn bộ.</li>
+  <li>Chọn <b>Nối dây</b>, bấm PC1 rồi SW1, chọn Eth0 và F0/1. Xác nhận. Nối tiếp PC2 với SW1 ở F0/2. Bấm Esc hoặc Nối dây lần nữa để về chế độ chọn.</li>
+  <li>Hai máy mới mặc định là 192.168.1.11 và .12 với /24. Chọn PC1, Ping, nhập 192.168.1.12 rồi bấm <b>Từng bước</b>. Quan sát ARP và Echo Reply.</li>
+  <li>Chọn SW1 → F0/2, đặt VLAN 2. Bấm <b>Kết quả</b>. Tìm lý do dừng, đưa cổng về VLAN 1 rồi thử lại. Giá trị được ghi khi bạn rời ô. Có thể hoàn tác khi sửa nhầm.</li>
+ </ol>
+ <h3>Thử thêm dịch vụ</h3>
+ <p>Thêm máy chủ vào switch này. Máy chủ đầu tiên có IP 192.168.1.2, đã có DNS và HTTP cho may.test. Kiểm tra DNS của PC rồi chạy Mở web. Để thử DHCP, thêm G0/0 của router vào switch và bật dải cấp ở router. Bấm Xin IP trên PC để chuyển máy sang DHCP.</p>
+ <p>Với mạng phức tạp, chọn một mẫu khác ở thanh trên. Bấm ↻ để dựng lại mẫu. Thay mẫu hoặc xóa nhầm có thể hoàn tác trong tab hiện tại. Tải tệp JSON để giữ bản riêng.</p>
+ <h3>CLI và quản trị</h3>
+ <p>Chọn một trong năm bài Thử nhanh. Bấm thiết bị, mở Quản trị hoặc CLI. Trên CLI, gõ <code>?</code> hoặc bấm ví dụ và nhấn Enter. Mỗi lệnh hợp lệ có hiệu lực ngay. Trong Quản trị, chọn Áp dụng để ghi các ô vừa sửa. Các thông số đều là giả lập. Không dùng thông tin đăng nhập thật.</p>
+ <p>Bấm So sánh để chạy cùng phép thử trên cấu hình mốc và cấu hình mới. Mốc đầu tiên được giữ trước khi chỉnh sửa. Bấm Lấy mốc mới để đổi mốc. Từ kết quả, chọn một dòng bên phải để xem chặng đó trên sơ đồ. Với web, có thể nhập IP:cổng, tên hoặc URL kèm đường dẫn. Mở Từ điển để tra thuật ngữ.</p>
+ <h3>Tự dựng khung và đọc byte</h3>
+ <p>Bấm <b>Lưu tệp</b> rồi mở <a href="phong-lab.html#goi" target="_blank" rel="noopener">Dựng gói ↗</a>. Chọn <b>Mở JSON từ Xưởng</b> và nạp tệp vừa lưu. Chọn máy nguồn, thử gửi GET. Chọn một bước HTTP GET và đối chiếu MAC, TTL trước và sau router. Để cập nhật bản sao sau khi nối dây lại, hãy lưu và nạp lại JSON.</p>
+ <p>Ở <a href="van-hanh.html#net" target="_blank" rel="noopener">Quản trị hệ thống → Mạng &amp; gói tin</a>, bấm Tải sơ đồ .json. Dùng Mở tệp trên thanh công cụ này và thử HTTPS tới may.test. Mỗi bản sao giữ một backend đã chọn.</p>
+ <h3>Phạm vi mô hình</h3>
+ <p>Đây là công cụ học do dự án tự xây. Mọi phép thử diễn ra bên trong trình duyệt. Chỉ dùng thiết bị, tên miền và địa chỉ giả. Mô hình không gửi lưu lượng ra máy thật, không đọc tệp .pkt và không chạy Cisco IOS.</p>
+ <p>Cáp Ethernet tự nhận cặp dây. Trunk chỉ mang khung gắn thẻ. Router hỗ trợ mạng nối trực tiếp, giao diện con và tuyến tĩnh với next hop trực tiếp. Một dải DHCP trên mỗi router hoặc server, cùng miền quảng bá, không có relay. DNS dùng bản ghi A. HTTP mặc định TCP 80, HTTPS dùng TCP 443 với bắt tay rút gọn và kiểm tra tên cùng hạn chứng chỉ giả.</p>
+ <p>Đường đi được tính lại từ sơ đồ. Phần quảng bá minh họa nhánh tới nơi trả lời hoặc nơi bị chặn. STP tính cây sau hội tụ cho các liên kết switch cùng chế độ và VLAN. Không mô phỏng thời gian BPDU. Mỗi phép thử khởi tạo lại bảng ARP, MAC và ánh xạ NAT. PAT nguồn và chuyển cổng TCP dùng một WAN, firewall dùng ACL không trạng thái cho lưu lượng IP được định tuyến và dịch vụ đích. Wi-Fi và PPPoE kiểm tra điều kiện liên kết. Không có sóng thật, bắt tay mật mã thật hay cơ chế lọc DHCP. CLI chỉ hỗ trợ tập lệnh trong mục trợ giúp.</p>
+ <button class="wide dark" id="gotIt">Vào bàn thực hành</button>
+</dialog>
+<noscript>Hãy bật JavaScript trong trình duyệt để chạy Xưởng mạng.</noscript>
+</body>
+</html>

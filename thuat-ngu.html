@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Từ điển quản trị · Xưởng mạng</title>
+<link rel="stylesheet" href="network/xuong.css">
+<style>
+.top,main{width:min(1200px,94%)}
+.top a{font-weight:600;text-decoration:none}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;padding:28px 0;flex-wrap:wrap}
+h1{font-size:clamp(27px,4vw,40px)}
+.intro p{color:var(--sub);margin-top:5px}
+.search{display:flex;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;background:#f3f6f5;padding:8px 0;z-index:1}
+#query{flex:1 1 250px;font:16px "Segoe UI",sans-serif;padding:12px 14px}
+#groups{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 18px}
+#groups button{font-size:13px;gap:10px}
+#groups small{font:12px var(--mono)}
+#total{font-weight:650;font-size:14px}
+.box{margin-bottom:16px}
+.group{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#e4f2ee}
+.group a{font-size:14px;font-weight:600}
+.entry{display:grid;grid-template-columns:1fr 1.6fr 1.6fr;gap:18px;padding:15px 18px;line-height:1.52;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.entry p:last-child{color:#436567}
+.entry strong{color:#086355}
+.entry small{display:block;color:var(--sub);font-weight:600;margin-bottom:4px}
+#sources{padding:18px;font-size:14px}
+#sources p{margin-top:12px}
+#topBtn{position:fixed;right:16px;bottom:14px}
+#emptyGloss{padding:28px}
+@media(max-width:760px){.entry{grid-template-columns:1fr;gap:5px}.entry strong{font-size:17px}.entry small{display:inline;margin-right:7px}.intro{padding:19px 0 8px}#groups button{padding:6px;font-size:12px;min-height:34px}.brand{gap:5px}#query{flex-basis:185px}.top{gap:6px}.group h2{font-size:16px}.entry{padding:13px}.search{gap:6px}}
+</style>
+<script defer src="network/tu-dien.js"></script>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="xuong-mang.html">← Xưởng mạng</a><a href="van-hanh.html">Quản trị hệ thống ↗</a><a href="index.html#nguon">Bài học và nguồn ↗</a></div></header>
+<main>
+ <div class="intro"><div><h1>Từ điển quản trị</h1><p>Tra tên hiển thị trong menu, xem ý nghĩa và đối chiếu với một tình huống thực tế.</p></div><a href="#sources">Tài liệu đối chiếu ↓</a></div>
+ <div class="search"><input id="query" type="search" aria-label="Tìm trong từ điển" placeholder="Tìm PPPoE, subnet, định tuyến, lỗi 502…" autocomplete="off"><button id="resetQ">Xóa lọc</button><span id="total" role="status"></span></div>
+ <nav id="groups" aria-label="Chủ đề"></nav>
+ <div id="entries"></div>
+ <section class="box" id="sources">
+  <h2>Tài liệu đối chiếu</h2>
+  <p>Danh mục bao quát thuật ngữ thường gặp. Tên và phạm vi thông số có thể khác giữa các hãng. Liên kết tới bài mẫu sẽ nạp sơ đồ tương ứng. Hãy lưu tệp nếu cần giữ mạng riêng. Một số mục trong từ điển chỉ để tra cứu.</p>
+  <p>Đối chiếu thiết bị và mạng qua <a href="https://static.tp-link.com/upload/product-overview/2025/202510/20251021/Datasheet-EX220%201.pdf">TP-Link EX220</a> và các hướng dẫn Cisco về <a href="https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html">NAT</a>, <a href="https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html">ACL</a> và <a href="https://www.cisco.com/en/US/docs/switches/metro/me3600x_3800x/trash/swstp.html">STP</a>.</p>
+  <p>Tra thêm ở <a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/">Cloudflare DNS</a>, <a href="https://documentation.ubuntu.com/security/common-mistakes/unnecessarily-open-ports/">Ubuntu Server và cổng dịch vụ</a>, <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html">NGINX proxy</a>, MDN về <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security">TLS</a> và <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">mã HTTP</a>. Cần Internet để mở tài liệu ngoài.</p>
+ </section>
+ <button id="topBtn" aria-label="Về đầu trang">↑</button>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Hai máy học riêng. Đặt MAY_BOX thành tên box Linux systemd đã chọn.
+Vagrant.configure("2") do |config|
+  config.vm.box = ENV.fetch("MAY_BOX") { raise "Chon box Linux voi MAY_BOX truoc." }
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+  ["web01", "web02"].each do |name|
+    config.vm.define name do |machine|
+      machine.vm.hostname = name
+      machine.vm.provider "virtualbox" do |v|
+        v.memory = 2048
+        v.cpus = 2
+      end
+    end
+  end
+end

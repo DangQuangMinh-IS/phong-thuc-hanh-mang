@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quán Mây · Thử HTTP trên máy của bạn</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/quan.css">
+  <script src="/quan.js" defer></script>
+</head>
+<body data-quan>
+  <main class="may-page">
+    <div class="may-bar"><strong>Quán Mây</strong><span>HTTP thật · 127.0.0.1</span></div>
+    <div class="may-cover">
+      <div><small>Thực đơn hôm nay</small>
+        <h1>Cà phê sữa</h1>
+        <p id="gia">Đang lấy giá…</p>
+      </div>
+      <img src="/ly.svg" width="200" height="155" alt="Ly cà phê sữa">
+    </div>
+    <noscript>Bật JavaScript để tải giá từ API và thử đặt món.</noscript>
+    <div id="quanLive"></div>
+    <p><a href="/dang-nhap">Thử đăng nhập qua các nút A, B và C →</a></p>
+    <details><summary>Đối chiếu với Network trong Chrome hoặc Edge</summary>
+      <ol>
+        <li>Mở F12 → Network rồi nhấn Ctrl + R. Tìm tài liệu đầu tiên, quan.css, quan.js, ly.svg và api/mon. Chọn từng dòng rồi so sánh Headers với Response.</li>
+        <li>Trong Response của tài liệu, tìm chữ “Đang lấy giá”. Trong Elements, tìm phần tử có id là gia. JavaScript đã đổi chữ trong DOM sau khi nhận JSON.</li>
+        <li>Tạo đơn với POST, chọn dòng don và mở Payload. Tìm X-Node, X-Backend-Port và Location trong Response Headers. Dùng GET để kiểm tra nút khác đọc được cùng đơn.</li>
+        <li>Tạm loại B khỏi vòng chia tải, thử gửi GET. Tạm loại cả ba để thấy 503, sau đó bật lại A. Yêu cầu tới /_lab/noi-nhan là thao tác chỉnh mô hình của bạn.</li>
+      </ol>
+    </details>
+    <p class="may-note">Tất cả hoạt động trong một tiến trình Python trên máy bạn. Một web server phân phối yêu cầu tới ba API server có cổng riêng. Đơn giả được lưu chung trong RAM, tối đa 100 đơn gần nhất. Đóng cửa sổ chạy Python để dừng.</p>
+  </main>
+</body>
+</html>
