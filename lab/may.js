@@ -223,7 +223,7 @@ views.web=()=>{
  ${sel('nodeDown','Cụm backend',[['up','Cả A và B sẵn sàng'],['down','A nghỉ'],['both','Cả hai nghỉ']])}
  ${btn('again','Tải lại','primary')+btn('clear','Xóa cache & chạy lại')}
  </div><p class="sub">Mỗi lần tải lại là một kết nối mới. Hồ sơ đăng nhập được tải riêng qua /api/me và không lưu trong cache dùng chung. Sửa tùy chọn sẽ đặt lại lịch sử mô phỏng.</p>
- <div id="webSummary"></div><div id="journey" class="pathrow"></div>
+ <p><a href="chuyen-sau.html#tls">Mở từng thông điệp TLS 1.3</a> · <a href="chuyen-sau.html#tab">Theo ba tab trên một kết nối</a></p><div id="webSummary"></div><div id="journey" class="pathrow"></div>
  <div class="pager">${btn('prev','← Lùi')+btn('next','Tiếp →','primary')+btn('last','Tới kết quả')}<input type="range" id="seek" aria-label="Chặng request" min="0"><span id="stepno"></span></div></section>
  <div class="split"><div class="stack"><section class="card stack" id="webRead"></section>
  <section class="card stack"><h2>Ba tài nguyên tải ra sao?</h2>

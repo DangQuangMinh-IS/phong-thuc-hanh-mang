@@ -2,6 +2,20 @@
 
 Mở **[index.html](index.html)** bằng Chrome hoặc Edge. Nếu nhận bài trong tệp ZIP, hãy giải nén cả thư mục trước khi mở. Có 14 mục, học ngoại tuyến bằng trình duyệt. Các thí nghiệm kết nối thật dùng Python. Nếu đang xem bản cũ, nhấn Ctrl + R.
 
+## [Kết nối chuyên sâu](chuyen-sau.html)
+
+12 bài mô phỏng dùng chung với 14 bài cơ bản. Mở trực tiếp bằng Chrome hoặc Edge, không cần cài thư viện. Chọn kịch bản, bấm **Tiếp**, **Tự chạy** hoặc **Xem kết quả**. Thanh tiến độ và danh sách ở cuối khung cho phép quay lại một bước bất kỳ.
+
+- [Toàn hành trình](chuyen-sau.html#di) đi từ Wi-Fi tới tab Chrome. [NAT & PAT](chuyen-sau.html#nat) có ba máy trùng cổng, ICMP, hết hạn, chuyển tiếp cổng và CGNAT.
+- [Bắt tay TCP](chuyen-sau.html#tcp) so sánh hai dãy số khi mất ACK hoặc đóng kết nối. [Mất gói TCP](chuyen-sau.html#byte) cho phép kéo hoặc bấm chọn một đoạn để bỏ, rồi quan sát ACK và bộ đệm.
+- [Socket & PID](chuyen-sau.html#socket) và [Tab & HTTP/2](chuyen-sau.html#tab) theo phản hồi đến đúng ứng dụng và yêu cầu trên HTTP/1.1, HTTP/2 hoặc HTTP/3.
+- [HTTP & mật mã](chuyen-sau.html#matma), [Chứng chỉ](chuyen-sau.html#ca), [Trao đổi khóa](chuyen-sau.html#khoa) và [TLS 1.3](chuyen-sau.html#tls) minh họa xác thực, tạo khóa và các điểm dừng khi lỗi.
+- [Bản ghi TLS](chuyen-sau.html#record) tính kích thước từng lớp. [Khôi phục phiên](chuyen-sau.html#phien) so sánh chi phí thời gian theo RTT.
+
+Các tên miền, địa chỉ, chuỗi chứng chỉ và trạng thái giao thức đều là dữ liệu minh họa. Ba thí nghiệm Web Crypto sử dụng các phép toán thật tại máy bạn với dữ liệu mẫu, độc lập với kết nối mạng. Thí nghiệm P-256 và HKDF dùng nhãn giản lược. Nếu trình duyệt không cung cấp Web Crypto khi mở tệp, hãy dùng HTTPS hoặc localhost. Không nhập dữ liệu riêng tư.
+
+Để kiểm tra logic các kịch bản sau khi sửa bài, chạy `node tests/chuyen-sau.cjs` bằng Node.js 18 trở lên từ thư mục gốc.
+
 **Đi thẳng đến [Xưởng mạng](xuong-mang.html) · [Từ điển quản trị](thuat-ngu.html) · [Đăng nhập](index.html#phien) · [Toàn hành trình](index.html#dong) · [Lab mạng](index.html#labnet) · [Lộ trình Network+](index.html#network) · [Luyện đề](index.html#thi)**
 
 ## Quản trị hệ thống · Công ty Mây

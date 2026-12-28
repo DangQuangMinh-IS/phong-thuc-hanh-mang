@@ -17,6 +17,7 @@ const ToanTrinh=(()=>{
  function page(){
   return heading('Từ lúc vào Wi-Fi đến lúc đăng xuất','Theo An đặt một ly cà phê. Đây là câu chuyện tổng hợp các bài trước, dùng IPv4 và HTTPS. Hãy đoán câu trả lời ở mỗi chặng trước khi mở gợi ý.')+`<div class="stack"><div class="panel pad stack"><div class="net-strips">${events.map(([n,label],i)=>`<button onclick="ToanTrinh.step(${i})">${n} · ${label}</button>`).join('')}</div>
   <div id="netStep" class="stack" aria-live="polite"></div></div>
+  <div class="keys"><a class="action" href="chuyen-sau.html">Từ Wi-Fi tới tab Chrome →</a><a class="action" href="chuyen-sau.html#tls">Chi tiết TLS 1.3 →</a></div>
   <div class="notice"><b>Bài nói 3 phút.</b> Đóng gợi ý rồi kể lại hành trình. Ở mỗi lượt, nêu bên gửi, bên nhận, thông tin thay đổi và bằng chứng có thể xem. Cuối cùng, phân biệt mất mạng, lỗi DNS, lỗi TLS, 401, 403 và 503.</div>
   <details><summary>Phần nào đã được đơn giản hóa?</summary><p>Không có một chuỗi giống hệt cho mọi thiết bị. Ví dụ gộp các gói phản hồi, giả định cache trống ở một số bước và dùng tên cùng địa chỉ tài liệu. Trong thí nghiệm thật trên 127.0.0.1, trình duyệt đi qua loopback bằng HTTP. Phần đặt món và đăng nhập là hai bài độc lập nên đơn thử không ràng buộc với tài khoản mẫu.</p></details></div>`;
  }

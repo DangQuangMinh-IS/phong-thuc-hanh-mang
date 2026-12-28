@@ -1,0 +1,102 @@
+aside{max-height:calc(100vh - 24px);overflow-y:auto}
+aside .refLink{margin-top:5px}
+nav a{padding:9px 12px}
+main,main *{min-width:0}
+#try:empty,#modes:empty{display:none}
+#modes,.bar{padding:13px 18px}
+#modes{border-bottom:1px solid var(--line)}
+.bar{border-top:1px solid var(--line);background:#fafcfb}
+#jump{flex:1;max-width:100%;text-overflow:ellipsis}
+.route{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;margin:14px auto;max-width:900px;text-align:center}
+.point{display:grid;justify-items:center}
+.point small,.matrix,.tile small{font:14px/1.5 var(--mono)}
+.point,.bridge,.tile,td,th{overflow-wrap:anywhere}
+.point svg{max-width:95%}
+.bridge strong{display:inline-block;max-width:100%;color:white;background:var(--sea);border-radius:9px;padding:6px 13px;font:600 16px/1.45 var(--mono)}
+.wire{position:relative;height:3px;background:#82bcae;margin:16px 8px 12px}
+.wire:after,.wire:before{position:absolute;content:'';width:10px;height:10px;border-top:3px solid var(--sea);border-right:3px solid var(--sea);top:-5px}
+.wire:after{right:0;transform:rotate(45deg)}
+.wire:before{left:0;transform:rotate(225deg)}
+.in .wire:after,.out .wire:before,.local .wire:after,.local .wire:before,.both .wire i,.local .wire i,.fail .wire i,.lost .wire:before{display:none}
+.local .wire{background:repeating-linear-gradient(90deg,#82bcae 0 6px,transparent 6px 12px)}
+.wire i{display:block;position:absolute;top:-7px;left:calc(50% - 12px);height:17px;width:25px;border:2px solid #194b48;background:linear-gradient(90deg,#f5b465 30%,#fff9e8 30%);border-radius:4px;animation:move 1.25s ease-in-out}
+.in .wire i{animation-direction:reverse}
+@keyframes move{from{left:0}to{left:calc(100% - 25px)}}
+.fail strong,.lost .bridge strong{color:var(--orange)}
+.fail .bridge strong,.lost .bridge strong{background:var(--warm);border:1px solid #e4af7c}
+.fail .wire,.lost .wire{background:#db8b52}
+.lost .wire i{animation:drop .8s both}
+@keyframes drop{from{left:0}to{left:calc(50% - 12px);opacity:0}}
+.lost .wire:after,.fail .wire:after{content:'×';font:bold 26px/1 var(--mono);color:#a33b0c;left:50%;transform:translateX(-50%);border:0;top:-12px;background:white;width:26px;height:26px}
+.fail .wire:before{display:none}
+.matrix{border:1px solid #c7ddd6;border-radius:12px;overflow-x:auto;background:white;margin:12px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:8px 12px}
+th{background:#edf5f3;color:var(--dim);font:600 14px "Segoe UI",sans-serif}
+tr+tr{border-top:1px solid #e2ece9}
+.match td{background:#d6f1e5;color:#13564b;font-weight:700}
+.match td:first-child{box-shadow:inset 4px 0 var(--sea)}
+.tiles{display:flex;gap:8px;margin:12px 0}
+.tile{flex:1;display:grid;align-content:center;background:white;border:1px solid #c7ddd6;border-radius:11px;padding:10px;text-align:center}
+.tile.live{background:#d6f1e5;border-color:#479e89;color:#12564d}
+.tile.wait{background:var(--warm);border-color:#e5b78d;color:var(--orange)}
+.tile small{display:block;color:inherit}
+.wrapbar span{background:white;border:1px solid var(--line);overflow-wrap:anywhere}
+.wrapbar span.on{background:var(--sea)}
+#try label{display:grid;gap:6px;font-weight:600}
+#try input{accent-color:var(--sea);border:1px solid #b3cfca;border-radius:8px;padding:10px;font:16px var(--mono);color:inherit;max-width:100%}
+#try pre{font-size:14px;margin-bottom:0}
+#try .split{align-items:stretch}
+#try button[draggable=true]{cursor:grab;touch-action:manipulation}
+#drop{border:2px dashed #cb8251;border-radius:10px;color:#864017;padding:12px;text-align:center}
+#drop.over{background:var(--warm)}
+#story .readout div{grid-template-columns:minmax(72px,auto) 1fr}
+#story .readout b{overflow-wrap:anywhere}
+#story a{font-weight:600}
+#story p{margin-top:10px}
+@media(max-width:1100px){
+ aside{max-height:none;overflow:visible}
+ nav a{padding:7px 9px}
+}
+@media(max-width:760px){
+ .point svg{height:62px}
+ .route{grid-template-columns:27% 46% 27%;font-size:14px;margin:8px 0}
+ .bridge strong{font-size:13px;padding:5px 7px}
+ .bridge small,.point small,.tile small{font-size:12px}
+ .tile{padding:7px 4px;font-size:13px}
+ .tiles{gap:4px}
+ #modes,.bar{padding:10px;gap:6px}
+ #modes button{padding:7px 9px;font-size:13px;min-height:36px}
+ #jump{flex-basis:100%}
+ td,th{padding:6px 5px;font-size:12px}
+ nav a{padding:7px 1px}
+ .wrapbar span{font-size:12px;padding:6px 4px;flex-basis:22%}
+ .point small{max-width:100%}
+}
+@media(max-width:410px){
+ #story .readout div{grid-template-columns:1fr}
+ .point small{font-size:11px}
+}
+
+#try .check{display:flex;align-items:center}
+.duration{background:var(--sea);color:white;font:600 14px var(--mono);border-radius:7px;padding:6px;text-align:center}
+.bar select,.bar button{font-size:14px}
+@media(max-width:500px){.bar button,.bar select{padding:8px}}
+
+#trace{display:grid;gap:5px}
+#trace button{display:grid;grid-template-columns:32px 1fr 1.65fr;gap:8px;text-align:left;overflow-wrap:anywhere}
+#trace b{font:600 14px var(--mono)}
+#trace span{font:13px var(--mono);color:var(--dim)}
+#trace small{font-weight:400}
+.matrix th{overflow-wrap:normal}
+.addr{word-break:normal;overflow-wrap:normal}
+@media(max-width:560px){
+ .matrix th,.matrix td{padding:6px 3px;font-size:11px}
+ #trace button{grid-template-columns:24px 1fr;padding:7px 8px}
+ #trace small{grid-column:2}
+ .tiles:has(.tile:nth-child(4)){display:grid;grid-template-columns:repeat(2,1fr)}
+ .bar select,.bar button{font-size:13px;padding:7px 8px}
+}
+@media(max-width:370px){
+ .matrix td,.matrix th{font-size:10px}
+}
