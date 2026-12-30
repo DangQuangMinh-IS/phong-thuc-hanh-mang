@@ -6,7 +6,7 @@ Mở **[index.html](index.html)** bằng Chrome hoặc Edge. Nếu nhận bài t
 
 - [Lộ trình 16 tuần](hoc-nghe.html#lo) ghép 14 bài cơ bản và 12 bài chuyên sâu với 9 bài học nghề. Có 27 tình huống từng bước, các bàn thử và nguồn đọc.
 - [Ca kiểm tra liên phòng](index.html#quiz/1) yêu cầu đối chiếu TCP, TLS, mã HTTP và nhật ký endpoint. Khi học C01, C04, C10 hoặc phần chuyên sâu, bạn có thể sao chép liên kết chứa bước hiện tại. Thử [bước 14 trên máy A](chuyen-sau.html#di/0/14), mở bài NAT rồi bấm quay lại.
-- [Đồ án Quán Mây](do-an.html) gồm 12 ca. Chọn thiết bị để đọc log, ghi giả thuyết, áp một thay đổi và so sánh hai lượt. Cần đạt ít nhất 8/10 và xác minh kết quả sau sửa ở mỗi ca. Tải biên bản để giữ bằng chứng. Điểm đạt và đánh dấu tuần lưu trong trình duyệt nếu được phép.
+- [Đồ án Quán Mây](do-an.html) gồm 12 ca. Chọn thiết bị để đọc log, ghi giả thuyết, áp một thay đổi và so sánh hai lượt. Mỗi ca yêu cầu ít nhất 8/10, đúng cả hai dữ kiện trước sửa (3a, 3b) và xác minh thành công sau sửa (5). Tải biên bản để giữ bằng chứng. Các tab cùng trình duyệt dùng chung tiến độ nếu có quyền lưu trữ trên cùng website. Điểm đạt trước khi đổi cách chấm vẫn được giữ và có chú thích.
 - [Tải ZIP](phong-thuc-hanh-mang.zip) để học ngoại tuyến. Các bài Python chạy trên máy người học. Thí nghiệm đồ án dùng dữ liệu giả và thời gian mô phỏng. Xem [cách kiểm tra](PROGRESS.md).
 
 ## [Kết nối chuyên sâu](chuyen-sau.html)

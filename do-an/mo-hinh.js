@@ -192,6 +192,12 @@ const QuanMayLab=(()=>{
     Number(after?.action===c.fix)+Number(answers.rollback==='safe'),
     after?.good&&eq(answers.check,c.verify[1])?2:0];
  }
- return {nodes,cases,actions,run,score};
+ function grade(c,answers,after){
+  const points=score(c,answers,after);
+  const total=points.reduce((sum,x)=>sum+x,0);
+  const ok=total>=8&&points[2]===2&&points[4]===2;
+  return {points,total,ok};
+ }
+ return {nodes,cases,actions,run,score,grade};
 })();
 if(typeof module!=='undefined')module.exports=QuanMayLab;

@@ -88,9 +88,9 @@
    [['Gửi bằng','S-hs'],['Kiểm tra','verify_data khớp']],'<'],
   ['Finished','Máy khách xác nhận','Chrome gửi Finished dùng khóa xác nhận phía client trên transcript đã bao gồm Finished của máy chủ. Máy chủ xác minh trước khi chấp nhận yêu cầu thông thường. Ví dụ này chỉ xác thực danh tính máy chủ.',
    [['Gửi bằng','C-hs'],['Máy chủ','Xác minh thành công']],'>'],
-  ['Application Data','Gửi yêu cầu đầu tiên','Chrome gửi HEADERS của HTTP/2 trong bản ghi được bảo vệ. Máy chủ kiểm tra tag rồi mới giao dữ liệu cho HTTP. Cổng 443 và các số TCP vẫn nằm ngoài TLS.',
+  ['Application Data','Gửi yêu cầu của tab 2','Giả sử tab 1 đã mở stream 1. Chrome gửi HEADERS của tab 2 trên stream 3 trong bản ghi được bảo vệ. Máy chủ kiểm tra tag rồi mới giao dữ liệu cho HTTP. Cổng 443 và các số TCP vẫn nằm ngoài TLS.',
    [['Phương thức','GET'],['Đường dẫn','/chao'],['Khóa gửi','C-app']],'>','record'],
-  ['Application Data','Đọc phản hồi an toàn','Máy chủ gửi phản hồi bằng khóa chiều ngược. Sau khi TLS kiểm tra và giải mã, HTTP/2 dùng mã stream để ghép với yêu cầu.',
+  ['Application Data','Tab 2 nhận đủ phản hồi','Máy chủ trả lời trên stream 3 bằng khóa chiều ngược. Sau khi TLS kiểm tra và giải mã, HTTP/2 dùng mã stream để ghép với yêu cầu.',
    [['Khóa gửi','S-app'],['HTTP','200 OK'],['Nội dung','Xin chào!']],'<','tab']
  ];
  const failures=[
@@ -101,7 +101,7 @@
   [4,'CA lạ','Không có đường tin cậy','Chuỗi chứng chỉ dẫn tới gốc chưa được tin cậy trong mô hình.'],
   [5,'Lỗi chữ ký','CertificateVerify thất bại','Chứng chỉ qua bước trước nhưng chữ ký không xác minh được cho transcript này.'],
   [6,'Lỗi Finished','Giá trị xác nhận khác nhau','Chrome tính được verify_data khác với giá trị máy chủ gửi. Phiên bị hủy trước khi gửi yêu cầu.'],
-  [9,'Lỗi tag','Loại bản ghi bị thay đổi','Bắt tay đã thành công nhưng bản ghi phản hồi không qua kiểm tra xác thực. TLS đóng kết nối và không giao nội dung lỗi cho HTTP.']
+  [9,'Lỗi tag','Chrome loại bản ghi phản hồi','Bắt tay đã thành công nhưng Chrome không xác thực được bản ghi do máy chủ gửi về. Bản ghi này dùng khóa chiều máy chủ gửi (S-app). TLS đóng kết nối và không giao nội dung lỗi cho HTTP.']
  ];
  function handshake(m){
   const failure=failures[m],end=failure?failure[0]:messages.length-1;
@@ -111,8 +111,8 @@
     ['Danh tính',i<4?'Chưa kiểm':fail&&i<=5?'Lỗi':i===4?'Đã xét chuỗi':'Đã xét chữ ký',fail&&i<=5?'wait':i>=5?'live':''],
     ['Kết nối',fail?'Dừng':i<7?'Đang bắt tay':'Sẵn sàng',fail?'wait':i>=7?'live':'']);
    if(fail)return {...s(failure[1],failure[2],failure[3],[['Bước',i===1?'Sau ClientHello':sig],['HTTP',i<8?'Chưa gửi':'Đã gửi, không nhận nội dung']], '!',extra),
-    link:m===7?'record':link,at:m===7?'1/6':m>=2&&m<=5?(m-1)+'/'+(m+1):undefined};
-   return {...s(sig,t,b,fields,dir,extra),link};
+    link:m===7?'record':link,at:m===7?'3/6':m>=2&&m<=5?(m-1)+'/'+(m+1):undefined};
+   return {...s(sig,t,b,fields,dir,extra),link,at:link==='tab'?'0/7':undefined};
   });
  }
  add({id:'tls',name:'TLS 1.3',title:'Từ ClientHello đến trang web',ends,
@@ -128,7 +128,21 @@
   quiz:['Thông điệp đầu tiên được bảo vệ sau ServerHello trong bài là gì?',['ClientHello','EncryptedExtensions','HTTP GET'],1,'Hai máy đã đủ thông tin tạo khóa bắt tay trước khi máy chủ gửi EncryptedExtensions.'],refs:[8446,8448,7301]});
 
  const layers=['Ethernet','IPv4','TCP','TLS','HTTP/2'];
+ // Lượt về của S10. Giữ nguyên stream 3 và ánh xạ của A được tạo ở S01.
+ function badResponse(){
+  const reverse=[
+   ['HEADERS','Máy chủ tạo phản hồi','Máy chủ trả lời GET /chao bằng HTTP/2. Khung HEADERS minh họa dài 40 byte, gồm 9 byte đầu khung và 31 byte trường nén. Đây là góc nhìn máy chủ trước mã hóa.',[['Chiều','Máy chủ → Chrome'],['Stream ID',3],[':status','200']]],
+   ['TLS Record','Máy chủ bảo vệ bản ghi','TLS thêm một byte loại nội dung, không đệm. Bản mã dài 41 byte, tag 16 byte và header 5 byte. Khóa S-app dành cho dữ liệu máy chủ gửi về Chrome.',[['Khóa gửi','S-app'],['Tổng','5 + 41 + 16 = 62 B']]],
+   ['TCP Segment','Trả về cổng ngoài của A','TCP phía máy chủ mang 62 byte dữ liệu TLS. Đầu xa nhìn từ máy chủ là địa chỉ và cổng đã được PAT ở router nhà.',[['Cổng','443 → 62001'],['Tổng','20 + 62 = 82 B']]],
+   ['IPv4 Packet','Đưa phản hồi tới router nhà','Gói IPv4 từ máy chủ tới địa chỉ công cộng của router, trước khi dịch ngược. Giả sử IPv4 và TCP không có tùy chọn.',[['Nguồn','203.0.113.8'],['Đích','198.51.100.7'],['Total Length','20 + 82 = 102 B']]],
+   ['Ethernet II','Chuyển vào mạng LAN','Router khôi phục đích 192.168.1.20:51514 rồi gửi khung tới MAC máy A. TCP nhận đủ byte và giao bản ghi cho TLS trên máy A.',[['Cổng','443 → 51514'],['Đích','Máy A'],['Gồm FCS','14 + 102 + 4 = 120 B']]],
+   ['Lỗi xác thực','Chrome loại bản ghi phản hồi','Giả sử bản ghi đến lớp TLS của Chrome đã bị thay đổi như ở S10. Kiểm tra tag bằng khóa chiều máy chủ gửi thất bại. Chrome đóng kết nối, không giao bản rõ cho HTTP/2. Tab 2 không nhận được nội dung.',[['Chiều','Máy chủ → Chrome'],['Khóa nhận','S-app'],['AEAD','Thất bại'],['HTTP/2','Không giao dữ liệu']]]
+  ];
+  return reverse.map(([sig,t,b,fields],i)=>s(sig,t,b,fields,['·','·','<','<','<','!'][i],
+   band(layers,[4,3,2,1,0,3][i]),i===4?[[0,'Máy A','192.168.1.20'],[1,'Router','192.168.1.1']]:ends));
+ }
  function records(m){
+  if(m===3)return badResponse();
   const parts=[
    ['HEADERS','HTTP/2 tạo yêu cầu','Bộ mã hóa HTTP/2 tạo một frame HEADERS giả định dài 40 byte, gồm header 9 byte và khối tiêu đề đã nén. Các trường bên phải là cách đọc sau khi giải nén.',['Stream ID',3],[':method','GET'],[':path','/chao']],
    ['TLS Record','Thêm kiểu nội dung và mã hóa','Giả sử một frame nằm gọn trong một bản ghi. TLS thêm một byte kiểu bên trong, không đệm. AES-GCM sinh bản mã dài 41 byte và tag 16 byte. Header ngoài 5 byte được xác thực như dữ liệu bổ sung.',['Type · Version','23 · 0x0303'],['Length',57],['Tổng','5 + 41 + 16 = 62 B']],
@@ -142,12 +156,12 @@
     [['TCP Len',j===2?1080:1460],['Còn thiếu',4000-n],['TLS',j===2?'Đủ để kiểm tra':'Chờ thêm']],'>',band(['1.460 B','1.460 B','1.080 B'],j)));
   return parts.map(([sig,t,b,...fields],i)=>{
    const extra=band(layers,[4,3,2,1,0,3][i]);
-   if(i===5&&m===1)return s('Lỗi xác thực','Bản ghi bị loại','Giả định TCP đã giao một bản ghi bị thay đổi cho TLS. Tag không hợp lệ nên TLS không chuyển bất kỳ nội dung nào của bản ghi cho HTTP và hủy kết nối.',[['AEAD','Thất bại'],['HTTP/2','Không giao dữ liệu']],'!',extra);
+   if(i===5&&m===1)return s('Lỗi xác thực','Máy chủ loại bản ghi yêu cầu','Giả định TCP đã giao một bản ghi yêu cầu bị thay đổi cho TLS phía máy chủ. Tag không hợp lệ nên TLS không chuyển bất kỳ nội dung nào của bản ghi cho HTTP và hủy kết nối.',[['AEAD','Thất bại'],['HTTP/2','Không giao dữ liệu']],'!',extra);
    return s(sig,t,b,fields,i===4?'>':'·',extra);
   });
  }
  add({id:'record',name:'Bản ghi TLS',title:'40 byte HTTP/2 thành bao nhiêu byte trên dây?',ends,
-  lead:'Cộng kích thước từng lớp rồi thử thay đổi một bản ghi. Dưới mô phỏng, bạn có thể mã hóa và kiểm tra một chuỗi mẫu bằng AES-GCM.',cases:['Đóng gói','Bản ghi lỗi','Chia 4.000 byte'],build:records,
+  lead:'Cộng kích thước từng lớp rồi thử thay đổi một bản ghi. Dưới mô phỏng, bạn có thể mã hóa và kiểm tra một chuỗi mẫu bằng AES-GCM.',cases:['Đóng gói','Yêu cầu lỗi','Chia 4.000 byte','Phản hồi lỗi'],build:records,
   notes:[['Vì sao thấy 0x0303 dù dùng TLS 1.3?', 'Header ngoài của bản ghi đã bảo vệ gồm Content Type 1 byte, legacy_record_version 2 byte và Length 2 byte. 0x0303 là giá trị tương thích. Phiên bản thực tế lấy từ supported_versions trong ServerHello.'],
    ['Khóa, nonce và tag','AEAD bảo vệ tính bí mật và toàn vẹn. TLS 1.3 tạo nonce từng bản ghi từ IV và số thứ tự bản ghi theo chiều, tách biệt với SEQ của TCP. Không dùng lại cùng nonce với cùng khóa. Tag giúp kiểm tra cả bản mã và dữ liệu bổ sung như header.']],
   quiz:['Gửi 62 byte dữ liệu từ TCP SEQ 8001, không SYN hay FIN. SEQ tiếp theo?',['8041','8063','8083'],1,'TCP đếm cả bản ghi TLS 62 byte, không cộng TCP header.'],refs:[8446,9113,9293]});

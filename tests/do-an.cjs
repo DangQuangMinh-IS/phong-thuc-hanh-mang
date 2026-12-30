@@ -1,5 +1,5 @@
 'use strict';
-const {cases,run,score,nodes}=require('../do-an/mo-hinh.js');
+const {cases,run,score,grade,nodes}=require('../do-an/mo-hinh.js');
 const assert=require('node:assert/strict');
 assert.equal(cases.length,12);
 for(const c of cases){
@@ -13,6 +13,15 @@ for(const c of cases){
  }
  const answers={node:c.node,cause:c.causes[0],first:c.evidence[1],second:c.evidence[3],rollback:'safe',check:c.verify[1]};
  assert.deepEqual(score(c,answers,after),[2,2,2,2,2]);
+ assert.deepEqual(grade(c,answers,after),{points:[2,2,2,2,2],total:10,ok:true});
+ assert.ok(grade(c,{...answers,node:''},after).ok,'8 điểm đủ bằng chứng');
+ assert.ok(!grade(c,{...answers,node:'',rollback:'skip'},after).ok,'7 điểm');
+ for(const missing of [{first:' '},{second:' '},{first:'?'},{second:'?'},{first:'',second:''},{check:''}]){
+  const result=grade(c,{...answers,...missing},after);
+  assert.ok(result.total>=8&&!result.ok,'Thiếu bằng chứng · '+c.id);
+ }
+ assert.ok(!grade(c,answers,before).ok);
+ assert.ok(!grade(c,answers,null).ok);
  assert.equal(score(c,answers,before)[4],0);
  assert.equal(score(c,{...answers,check:''},after)[4],0);
 }

@@ -100,13 +100,14 @@
   const peers=[[0,'Máy A','192.168.1.20'],[3,'Máy chủ',addr]];
   return [
    s('socket()','Tiến trình xin một socket','PID nhận diện tiến trình. Hệ điều hành trả về một tham chiếu để dùng socket. Một tiến trình có thể giữ nhiều socket, thậm chí chia sẻ tham chiếu với tiến trình khác.',[['Ứng dụng',app],['PID',pid]],'>','',[[0,app,'PID '+pid],endpoints[1]]),
-   s('connect()','Chọn cổng tạm','Mô hình bỏ qua NAT ở giữa. Sau bắt tay, TCP phân biệt kết nối bằng giao thức, IP và cổng của cả hai đầu. Bảng này có ba kết nối TCP.',[['Local Port',51514+n],['Remote IP',addr]],'>',active,peers),
-   s('TCP · '+(51514+n),'Tra bộ 5 thông tin','EtherType 0x0800 dẫn tới IPv4, Protocol 6 dẫn tới TCP. Đảo chiều nguồn và đích khi đối chiếu gói về với dòng socket. Trên dây không có PID.',[['Nguồn',addr+':443'],['Đích','192.168.1.20:'+(51514+n)],['Socket','S'+(n+1)]],'<',active,peers),
+   s('connect()','Chọn cổng tạm','Bảng này nhìn từ máy A, trước khi router đổi địa chỉ và cổng nguồn. Sau bắt tay, TCP phân biệt kết nối bằng giao thức, IP và cổng của cả hai đầu. Bảng này có ba kết nối TCP.',[['Local Port',51514+n],['Remote IP',addr]],'>',active,peers),
+   s('TCP · '+(51514+n),'Tra bộ 5 thông tin','EtherType 0x0800 dẫn tới IPv4, Protocol 6 dẫn tới TCP. Sau khi router dịch ngược đích, máy A đối chiếu nguồn của gói với đầu xa và đích với đầu cục bộ của socket. Trên dây không có PID.',[['Nguồn',addr+':443'],['Đích','192.168.1.20:'+(51514+n)],['Socket','S'+(n+1)]],'<',active,peers),
    s('recv()','Ứng dụng đọc luồng byte','TCP kiểm tra, sắp xếp và đưa các byte liên tục vào đệm nhận. Ứng dụng có tham chiếu đọc dữ liệu. Với Chrome, dịch vụ mạng còn giải mã TLS và xác định yêu cầu.',[['Tiến trình',app],['PID',pid]],'<',band(['TCP','Đệm nhận',app],2),[[0,app,'PID '+pid],endpoints[1]])];
  }
  add({id:'socket',name:'Socket & PID',title:'Hệ điều hành tìm ứng dụng nào?',lead:'Chọn một gói trả về hoặc đứng ở phía máy chủ. Đọc hàng tô xanh trong bảng socket TCP giả lập.',label:'TCP · Bảng socket',
   build:socket,cases:['Về Chrome','Về ứng dụng chat','Server có hai client'],
   notes:[['Port, socket và tiến trình','Port là số 16 bit trong TCP hoặc UDP. Socket là đối tượng giao tiếp có bộ đệm và trạng thái. PID định danh tiến trình ở máy cục bộ. send ghi vào đệm gửi, recv đọc luồng byte, close đóng tham chiếu. UDP có thể nhận từng datagram từ nhiều nguồn qua một socket.'],
+   ['Nếu một đoạn TCP bị mất thì sao?', 'TCP giữ các byte tới sớm trong đệm và chờ ghép đủ phần thiếu. <a href="#byte">Thử mất gói ở S04</a>. Trong thí nghiệm riêng đó, A chuyển sang vai trò gửi và B là bên nhận.'],
    ['Xem trên máy Windows','Chạy <code>netstat -ano</code> để xem hai đầu và PID. Thay 1200 bằng PID quan sát được trong <code>tasklist /FI "PID eq 1200"</code>. Một PID của dịch vụ mạng Chrome có thể phục vụ nhiều tab. <a href="phong-lab.html#socket">Thử socket trên loopback</a>.']],
   quiz:['Hai kết nối TCP cùng cổng 443 ở server khác nhau ở đâu?',['Luôn khác PID','Có thể khác cổng đầu xa','Luôn khác MAC server'],1,'Địa chỉ và cổng của cả hai đầu cùng giao thức phân biệt các kết nối trong ví dụ.'],refs:[9293,768]});
  function tabs(m){
@@ -126,7 +127,7 @@
   const order=h1?[1,0,2]:[1,0,2,1,2,0];
   order.forEach((i,k)=>{
    states[i]=!h1&&k<3?'Nhận một phần':'Hoàn tất';
-   steps.push(s(key+' '+ids[i], 'Phản hồi cho tab '+(i+1),
+   steps.push(s(key+' '+ids[i], (states[i]==='Hoàn tất'?'Đã nhận đủ phản hồi cho tab ':'Nhận một phần phản hồi cho tab ')+(i+1),
     h1?'Kết nối TCP có cổng tương ứng đã mang yêu cầu này. Các phản hồi trong cùng một kết nối HTTP/1.1 phải theo thứ tự yêu cầu.':
     (h3?'QUIC giao dữ liệu theo từng stream. Mất byte trên một stream không buộc stream khác chờ ghép cùng một luồng TCP.':
     'Sau khi TCP giao đủ byte và TLS giải mã, HTTP/2 đọc Stream ID. Các frame của nhiều stream có thể xen kẽ. Một khoảng trống TCP vẫn có thể làm tất cả phải chờ.')+

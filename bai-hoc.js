@@ -91,7 +91,7 @@ function show(i,manual=false){
  $('prev').disabled=slide===0;
  $('next').textContent=slide===steps.length-1?'↻ Xem lại':'Tiếp →';
  $('num').textContent=`Bước ${number(slide+1)} / ${steps.length}`;
- const detail=slide>=4&&slide<=6?['tcp/3/'+(slide-3),'Theo dõi SEQ và ACK']:slide===7||slide===8?['tls','Mở từng bước TLS 1.3']:slide===10?['nat/1/1','Tra bảng NAT cho ba máy']:slide===9?['record','Soi dữ liệu trước và sau TLS']:slide===14?['tab/0/4','Theo phản hồi về đúng tab']:null;
+ const detail=slide>=4&&slide<=6?['tcp/3/'+(slide-3),'Theo dõi SEQ và ACK']:slide===7||slide===8?['tls','Mở từng bước TLS 1.3']:slide===10?['nat/1/1','Tra bảng NAT cho ba máy']:slide===9?['record','Soi dữ liệu trước và sau TLS']:slide===14?['tab/0/7','Xem tab 2 nhận đủ phản hồi']:null;
  $('story').innerHTML=`<div><div class="eyebrow">${part}</div><h2>${title}</h2><p>${body}</p>${[7,8,9,14].includes(slide)?'<p class="notice">Giữ hoc.test, đổi HTTP/1.1 sang HTTP/2 ở bài sâu. <br>1.1 · <code>GET /chao HTTP/1.1</code><br>h2 · <code>:method GET</code> và <code>:path /chao</code> trên một stream.</p>':''}${detail?`<p><a href="chuyen-sau.html#${detail[0]}~${NoiBai.path('c')}">${detail[1]} →</a></p>`:''}</div>${grid(rows)}`;
  $('track').querySelectorAll('button').forEach((b,n)=>{b.className=n===slide?'now':n<slide?'past':'';b.setAttribute('aria-pressed',n===slide)});
  draw()

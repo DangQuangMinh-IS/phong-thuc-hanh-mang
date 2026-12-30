@@ -26,7 +26,18 @@ function lienPhong(){
  <div class="keys"><button class="primary">Chấm bằng chứng</button><button type="reset">Làm lại</button></div>
  <div role="status"></div></form></section>`;
  const form=host.querySelector('form'),status=form.querySelector('[role=status]');
- form.onreset=()=>{status.textContent='';form.querySelectorAll('small').forEach(x=>x.textContent='')};
+ function clearMark(){
+  status.className='';
+  status.textContent='';
+  form.querySelectorAll('small').forEach(x=>x.textContent='');
+ }
+ form.onreset=clearMark;
+ form.oninput=form.onchange=e=>{
+  if(!e.target.matches('input,select')||!status.textContent)return;
+  e.target.nextElementSibling.textContent='';
+  status.className='tip';
+  status.textContent='Câu trả lời đã thay đổi. Bấm “Chấm bằng chứng” để cập nhật điểm.';
+ };
  form.onsubmit=e=>{
    e.preventDefault();
    let count=0;

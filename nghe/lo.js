@@ -45,21 +45,31 @@ window.Nghe=(()=>{
     return `<section class="panel pad"><div class="eyebrow">Tuần ${week}</div><h2>${title}</h2>
     <p>${work}</p><p class="notice"><b>Đầu ra · </b>${out}</p>
     <div class="keys gap"><a href="#${labs[i]}">Mở mô phỏng →</a><a href="${room}">Vào phòng thực hành ↗</a><a href="${url}">${ref} ↗</a></div>
-    <div class="keys gap">${Array.from({length:b-a+1},(_,j)=>`<label><input type="checkbox" value="${a+j}"> Xong tuần ${a+j}</label>`).join('')}</div></section>`
+    <div class="keys gap">${Array.from({length:b-a+1},(_,j)=>`<label><input type="checkbox" data-week value="${a+j}"> Xong tuần ${a+j}</label>`).join('')}</div></section>`
    }).join('')}</div>`;
-  const inputs=Array.from(host.querySelectorAll('input'));
-  function mark(){
-   const weeks=inputs.filter(x=>x.checked).map(x=>x.value);
-   document.getElementById('weeks').value=weeks.length;
-   document.getElementById('count').textContent=weeks.length+' / 16 tuần';
-   try{localStorage.setItem('may.weeks',weeks.join(','))}
-   catch{document.getElementById('saved').textContent='Trình duyệt đang chặn lưu tiến độ.'}
-  }
-  try{
-   const weeks=(localStorage.getItem('may.weeks')||'').split(',');
-   inputs.forEach(x=>x.checked=weeks.includes(x.value));
-  }catch{}
-  inputs.forEach(x=>x.onchange=mark);mark();
+  host.querySelectorAll('input[data-week]').forEach(input=>{
+   input.onchange=()=>{
+    // Lưu cả thao tác bỏ dấu để nó có ưu tiên hơn danh sách cũ.
+    TienDo.write('may.weeks.'+input.value,input.checked?'1':'0');
+    refreshWeeks();
+   };
+  });
+  refreshWeeks();
  }
+ function refreshWeeks(){
+  const meter=document.getElementById('weeks');
+  if(!meter)return;
+  const prior=new Set((TienDo.read('may.weeks')||'').split(','));
+  let count=0;
+  document.querySelectorAll('#main input[data-week]').forEach(input=>{
+   const flag=TienDo.read('may.weeks.'+input.value);
+   input.checked=flag===null?prior.has(input.value):flag==='1';
+   if(input.checked)count++;
+  });
+  meter.value=count;
+  document.getElementById('count').textContent=count+' / 16 tuần';
+  if(!TienDo.available)document.getElementById('saved').textContent='Trình duyệt chặn lưu. Thay đổi chỉ giữ khi tab còn mở.';
+ }
+ TienDo.watch('may.weeks',refreshWeeks);
  return {overview,links,labels};
 })();

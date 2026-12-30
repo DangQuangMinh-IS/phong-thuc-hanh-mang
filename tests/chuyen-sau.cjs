@@ -59,4 +59,24 @@ for(let i=1;i<=7;i++){
 }
 for(let i=1;i<=4;i++)assert.equal(play('ca',i).at(-1).dir,'!');
 assert.equal(play('record',1).at(-1).dir,'!');
+function follow(step){
+ const [mode,pos]=step.at.split('/').map(Number);
+ return play(step.link,mode)[pos-1];
+}
+const socket=follow(play('di')[14]);
+assert.equal(socket.dir,'<');
+assert.equal(socket.fields[1][1],'192.168.1.20:51514');
+for(const step of [play('di')[15],play('tls').at(-1)]){
+ const tab=follow(step);
+ assert.equal(tab.signal,'Stream 3');
+ assert.match(tab.title,/đủ phản hồi cho tab 2/);
+}
+const failure=play('tls',7).at(-1);
+assert.match(follow(failure).title,/Chrome loại/);
+const reply=play('record',3);
+assert.match(reply[0].title,/phản hồi/);
+assert.equal(reply[2].fields[0][1],'443 → 62001');
+assert.equal(reply[4].fields[0][1],'443 → 51514');
+assert.equal(reply.at(-1).dir,'!');
+assert.equal(reply.at(-1).fields[1][1],'S-app');
 console.log(lessons.size+' bài, '+scenarios+' kịch bản, '+steps+' lượt bước đạt kiểm tra.');

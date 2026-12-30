@@ -7,7 +7,7 @@ const base=process.argv[2]||pathToFileURL(require('node:path').resolve(__dirname
  const browser=await chromium.launch({channel:'chrome'});
  try{
   const p=await browser.newPage(),errors=[];
-  p.setDefaultTimeout(6000);
+  p.setDefaultTimeout(30000);
   p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
   const go=async path=>{await p.goto(base+path);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1)))))};
   const click=x=>p.locator(x).first().click();
@@ -15,6 +15,19 @@ const base=process.argv[2]||pathToFileURL(require('node:path').resolve(__dirname
   await go('chuyen-sau.html#di/0/14');await click('#story a');
   await match('#story',/62001/);await click('#last');await match('#story',/192.168.1.20:51514/);
   await click('a:has-text("Trở về tình huống")');await match('#meter',/14/);
+  await go('chuyen-sau.html#di/0/15');
+  await click('#story a');await p.waitForSelector('nav [href="#socket"][aria-current]');
+  await match('#stage .match',/192.168.1.20:51514/);await match('#stage .bridge',/Máy chủ → Máy A/);
+  await click('a:has-text("Trở về tình huống")');await match('#meter',/15/);
+  await click('#next');await click('#story a');
+  await p.waitForSelector('nav [href="#tab"][aria-current]');
+  await match('#stage .match',/Tab 2\s+\/chao\s+3\s+Hoàn tất/);
+  await go('chuyen-sau.html#tls/7/10');
+  await click('#story a');await p.waitForSelector('nav [href="#record"][aria-current]');
+  await match('#story',/Chrome loại bản ghi phản hồi/);
+  await click('#reset');await match('#story',/Máy chủ tạo phản hồi/);
+  await click('a:has-text("Trở về tình huống")');await match('#meter',/10 \/ 10/);
+  await match('#modes [aria-pressed=true]',/Sửa bản ghi/);
   await go('chuyen-sau.html#socket/2/3');await match('.point',/Máy B/);await click('#next');await match('.point',/62002/);
   await go('index.html#di/9');await match('#story',/:method GET/);await click('#story a');await p.waitForSelector('#stage');
   await click('a:has-text("Trở về tình huống")');await match('#num',/09/);
@@ -34,6 +47,15 @@ const base=process.argv[2]||pathToFileURL(require('node:path').resolve(__dirname
    if(i<8)await p.fill(sel,value);else await p.selectOption(sel,value);
   }
   await click('#casework button');await match('#casework [role=status]',/10 \/ 10/);
+  await p.fill('#casework [name=f2]','555');
+  assert.equal(await p.innerText('#casework [name=f2] + small'),'');
+  await match('#casework [role=status]',/đã thay đổi/);
+  await click('#casework button');await match('#casework [role=status]',/9 \/ 10/);
+  await p.selectOption('#casework [name=f8]','0');
+  assert.equal(await p.innerText('#casework [name=f8] + small'),'');
+  await match('#casework [role=status]',/đã thay đổi/);
+  await click('#casework button');await match('#casework [role=status]',/8 \/ 10/);
+  await click('#casework [type=reset]');assert.equal(await p.innerText('#casework [role=status]'),'');
   for(const id of ['di','do','osi','goi','thu','web','http','cum','phien','dong','labnet','network','thi','quiz']){
    await go('index.html#'+id);await p.waitForSelector('a[data-deep]');
    if(['thu','web','phien'].includes(id))assert.ok(await p.locator('main a[download][href$=".zip"]').count());

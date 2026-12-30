@@ -1,22 +1,38 @@
 'use strict';
 (()=>{
- const {nodes,cases,actions,run,score}=QuanMayLab;
+ const {nodes,cases,actions,run,grade}=QuanMayLab;
  const $=id=>document.getElementById(id),num=x=>String(x).padStart(2,'0');
  const pos={pc:[1,1],ap:[3,1],sw:[5,1],gw:[7,1],dns:[9,1],
   fw:[7,3],edge:[5,3],waf:[3,3],lb:[1,3],
   na:[1,5],a:[3,5],cache:[5,5],b:[7,5],nb:[9,5],
   db:[5,7],backup:[3,7],rep:[7,7]};
  const edges=['pc ap','ap sw','sw gw','gw dns','gw fw','fw edge','edge waf','waf lb','lb na','lb nb 1,4 9,4','na a','nb b','a cache','b cache','a db 3,6 5,6','b db 7,6 5,6','db rep','db backup'];
- const key='may.incidents.1';
- let best={},saved=true;
- try{const obj=JSON.parse(localStorage.getItem(key));if(obj&&typeof obj==='object'&&!Array.isArray(obj))best=obj}catch{saved=false}
- const pass=id=>Number.isInteger(best[id])&&best[id]>=8&&best[id]<=10;
+ // Mỗi ca có tối đa ba mốc đạt. Hai tab chấm đồng thời không thể
+ // ghi đè điểm cao hơn, kể cả khi cùng làm một ca.
+ const scoreKey=(id,total)=>'may.incidents.2.'+id+'.'+total;
+ function previousScores(){
+  try{return JSON.parse(TienDo.read('may.incidents.1'))||{}}
+  catch{return {}}
+ }
+ function highScore(id,prior){
+  return [10,9,8].find(value=>prior[id]===value||TienDo.read(scoreKey(id,value))==='1');
+ }
  let c,n,before,after,current,i,timer;
  function nav(){
-  const count=cases.filter(x=>pass(x.id)).length;
+  const prior=previousScores();
+  const scores=cases.map(x=>highScore(x.id,prior));
+  const count=scores.filter(Boolean).length;
   $('best').textContent=count+' / 12 ca đạt'+(count===12?' · Đã hoàn thành đồ án':'');
-  document.querySelector('nav').innerHTML=cases.map((x,j)=>`<a href="#${x.id}" ${n===j?'aria-current="page"':''}><span>${num(j+1)}</span>${x.name}${pass(x.id)?' ✓':''}</a>`).join('');
+  document.querySelector('nav').innerHTML=cases.map((x,j)=>`<a href="#${x.id}" ${n===j?'aria-current="page"':''}><span>${num(j+1)}</span>${x.name}${scores[j]?' ✓':''}</a>`).join('');
+  const status=$('savedNotice');
+  if(!status)return;
+  const best=scores[n];
+  const here=best?'Điểm đạt cao nhất của ca này · '+best+'/10. ':'';
+  const legacy=best&&prior[c.id]===best&&!TienDo.read(scoreKey(c.id,best));
+  status.textContent=here+(legacy?'Điểm này được giữ từ trước khi đổi cách chấm. ':'')+
+   (TienDo.available?'Tiến độ lưu trên trình duyệt này.':'Trình duyệt chặn lưu. Thay đổi chỉ giữ khi tab còn mở.');
  }
+ TienDo.watch('may.incidents.',nav);
  function map(){
   const lines=edges.map(edge=>{
    const [a,b,...via]=edge.split(' ');
@@ -77,7 +93,7 @@
  function render(){
    stop();
    n=Math.max(0,cases.findIndex(x=>x.id===location.hash.slice(1)));
-   c=cases[n];before=run(c);after=null;nav();
+   c=cases[n];before=run(c);after=null;
    document.title=c.name+' • Đồ án Quán Mây';
    const picks=rotate([c.fix,...c.other],n+1),causes=rotate(c.causes,n+2);
    const rollback=rotate([['safe',c.id==='restore'?'Giữ bản cũ, kiểm tra DB tách biệt trước khi chuyển':'Lưu cấu hình hiện tại, thử có giới hạn, hoàn tác nếu xấu hơn'],['skip','Thay nhiều thành phần rồi chỉ kiểm tra trang chủ'],['force','Ghi đè trạng thái trước khi xác minh']],n);
@@ -102,7 +118,7 @@
    <p>Đây là mô phỏng, không gọi máy thật. Các mốc ms là thời gian minh họa cộng dồn của vết, kể cả các phép đo phụ. Thời gian đồng hồ DNS và mốc phục hồi tính riêng. Mỗi lần thử dựng lại cùng dữ liệu ban đầu và áp đúng một thay đổi.</p></details>
    <form class="panel pad stack lab-form" id="report">
     <div><div class="eyebrow">Biên bản xử lý · 10 điểm</div><h2>Khoanh vùng trước khi sửa</h2>
-    <p>Điền theo log trước sửa. Dùng số không kèm đơn vị. Cần ít nhất 8 điểm và xác minh được kết quả sau thử. Hoàn tất cả 12 ca, gồm phục hồi dữ liệu, để đạt đồ án.</p></div>
+    <p>Cần ít nhất 8/10 điểm, đúng cả hai dữ kiện trước sửa ở mục 3a, 3b và kiểm chứng thành công ở mục 5. Nhập số không kèm đơn vị. Hoàn tất cả 12 ca, gồm phục hồi dữ liệu, để đạt đồ án.</p></div>
     <div class="split"><label>1 · Nút ghi nhận vấn đề trong log<select name="node">${options(Object.entries(nodes).map(([k,[label]])=>[k,label]))}</select></label>
     <label>2 · Nhận định phù hợp<select name="cause">${options(causes.map(x=>[x,x]))}</select></label></div>
     <div class="split"><label>3a · ${c.evidence[0]}<input name="first" maxlength="40"></label><label>3b · ${c.evidence[2]}<input name="second" maxlength="40"></label></div>
@@ -116,8 +132,9 @@
     <div id="result" role="status"></div>
    </form>
    ${c.id==='restore'?`<details><summary>Đối chiếu phục hồi với SQLite trong RAM</summary>${NoiBai.download}<p>Chạy chay-phuc-hoi.cmd lần lượt với A và B. So sánh PRAGMA integrity_check, số đơn và khoảng mất dữ liệu. Đo riêng thời gian khôi phục trên máy bạn. Đây là mô hình sao chép toàn phần, không phát lại WAL PostgreSQL.</p></details>`:''}
-   <div id="savedNotice">${saved?'Chỉ lưu điểm đạt cao nhất trên trình duyệt này.':'Trình duyệt chặn lưu. Điểm chỉ giữ khi trang còn mở.'}</div>
+   <div id="savedNotice"></div>
    <div class="foot"><a href="hoc-nghe.html#lo">← Lộ trình 16 tuần</a>${cases[n+1]?`<a href="#${cases[n+1].id}">Ca tiếp theo →</a>`:'<a href="index.html#quiz">Kiểm tra liên phòng →</a>'}</div></div>`;
+   nav();
    $('map').innerHTML=map();
    select(before);
    $('map').onclick=e=>{const b=e.target.closest('[data-node]');if(b)inspect(b.dataset.node)};
@@ -155,19 +172,26 @@
    };
    form.onsubmit=e=>{
     e.preventDefault();
-    const answers=Object.fromEntries(new FormData(form)),points=score(c,answers,after);
-    const total=points.reduce((sum,x)=>sum+x,0),ok=total>=8&&points[4]===2;
+    const answers=Object.fromEntries(new FormData(form));
+    const {points,total,ok}=grade(c,answers,after);
     if(ok){
-     best[c.id]=Math.max(pass(c.id)?best[c.id]:0,total);nav();
-     try{localStorage.setItem(key,JSON.stringify(best))}catch{$('savedNotice').textContent='Trình duyệt chặn lưu tiến độ.'}
+     TienDo.write(scoreKey(c.id,total),'1');
+     nav();
     }
+    const tips=[];
+    if(points[2]!==2)tips.push('Đối chiếu lại cả 3a và 3b với nhật ký trước sửa. Cả hai dữ kiện phải đúng.');
+    if(!after)tips.push('Áp dụng một thay đổi ở mục 4 rồi thử lại.');
+    else if(!after.good)tips.push('Hệ thống chưa đạt mục tiêu. So sánh nhật ký hai lượt và thử cách sửa khác.');
+    else if(points[4]!==2)tips.push('Kiểm tra mục 5 theo kết quả sau thử.');
+    if(!ok&&!tips.length)tips.push('Cần ít nhất 8 điểm. Xem lại các mục chưa trọn điểm.');
+    const feedback=ok?'Đã đối chiếu đủ bằng chứng trước và sau sửa.':tips.join(' ');
     const labels=['Vị trí trên sơ đồ','Nguyên nhân','Hai dữ kiện trước sửa','Sửa và quay lui','Kiểm chứng sau sửa'];
     $('result').innerHTML=`<div class="${ok?'notice':'tip'}"><b>${total} / 10 · ${ok?'Đạt':'Cần đối chiếu lại'}</b>
     <div class="readout">${points.map((x,j)=>`<div><b>${labels[j]}</b><span>${x} / 2</span></div>`).join('')}</div>
-    <p>${ok?'Đã xác minh kết quả sau thử.':!after?'Cần thực hiện phép thử ở mục 4.':!after.good?'Hệ thống vẫn chưa đạt mục tiêu. So sánh log trước và sau rồi chọn cách sửa khác.':'Xem lại các mục chưa trọn điểm và kiểm tra đúng lượt trước hoặc sau.'}</p>
+    <p>${feedback}</p>
     <button type="button" id="export">Lưu biên bản .txt</button></div>`;
     $('export').onclick=()=>{
-     const record=[c.name,c.problem,'Nút · '+(nodes[answers.node]?.[0]||'Chưa chọn'),'Nhận định · '+answers.cause,c.evidence[0]+' · '+answers.first,c.evidence[2]+' · '+answers.second,'Thao tác · '+(actions[answers.action]||'Chưa thử'),'Quay lui · '+f.rollback.selectedOptions[0].textContent,c.verify[0]+' · '+answers.check,...points.map((x,j)=>labels[j]+' · '+x+'/2'),total+'/10 · '+(ok?'Đạt':'Chưa đạt')];
+     const record=[c.name,c.problem,'Nút · '+(nodes[answers.node]?.[0]||'Chưa chọn'),'Nhận định · '+answers.cause,c.evidence[0]+' · '+answers.first,c.evidence[2]+' · '+answers.second,'Thao tác · '+(actions[answers.action]||'Chưa thử'),'Quay lui · '+f.rollback.selectedOptions[0].textContent,c.verify[0]+' · '+answers.check,...points.map((x,j)=>labels[j]+' · '+x+'/2'),total+'/10 · '+(ok?'Đạt':'Chưa đạt'),feedback];
      for(const r of [before,after].filter(Boolean))record.push('',r.trace+' · '+r.status,...r.events.map(x=>x.at+' ms · '+nodes[x.node][0]+' · '+x.tag+' · '+x.text));
      const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([record.join('\n')],{type:'text/plain;charset=utf-8'}));link.download='quan-may-'+c.id+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
     };

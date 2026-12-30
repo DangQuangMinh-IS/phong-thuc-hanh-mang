@@ -18,15 +18,15 @@
   ['Finished','Xác nhận phía máy khách','Chrome gửi Finished của mình. Hai bên đã có khóa dữ liệu ứng dụng riêng cho hai chiều.','Giao thức đã chọn','HTTP/2','>',null,'tls'],
   ['GET /chao','Gửi yêu cầu của tab thứ hai','Giả sử tab đầu cũng vừa gửi yêu cầu trên kết nối mới này, dùng stream 1. Yêu cầu mới dùng stream 3. TLS bảo vệ các frame HTTP/2 trước khi TCP truyền các byte đó. Router vẫn thấy IP và cổng.','Trên đường','TLS Application Data','>',null,'record'],
   ['200 OK','Nhận phản hồi tại cổng ngoài','Máy chủ trả dữ liệu trên chính stream 3. Gói TCP tới IP công cộng và cổng 62001. Router tra trạng thái rồi đổi lại đích nội bộ.','Đích mới','192.168.1.20:51514','<',wan,'nat'],
-  ['TCP','Giao dữ liệu cho socket','Router chuyển khung đến MAC máy A. TCP ghép byte đúng thứ tự, xác nhận dữ liệu và cho dịch vụ mạng đọc từ socket. ACK không chứng minh Chrome đã vẽ trang.','Đầu xa','203.0.113.8:443','<',lan,'byte'],
-  ['Stream 3','Trả về đúng tab','TLS kiểm tra rồi giải mã bản ghi. Chrome ghép stream 3 với yêu cầu /chao của tab 2. Bộ dựng trang đọc HTML và hiển thị kết quả.','Tab 2','Xin chào!','·',null,'tab']
+  ['TCP','Giao dữ liệu cho socket','Router chuyển khung đến MAC máy A. TCP ghép byte đúng thứ tự, xác nhận dữ liệu và cho dịch vụ mạng đọc từ socket. ACK không chứng minh Chrome đã vẽ trang.','Đầu xa','203.0.113.8:443','<',lan,'socket'],
+  ['Stream 3','Trả về đúng tab','TLS kiểm tra rồi giải mã bản ghi. Chrome ghép stream 3 với yêu cầu /chao của tab 2. Trong ví dụ này, tab 2 đã nhận đủ HTML và hiển thị kết quả.','Tab 2','Xin chào!','·',null,'tab']
  ];
  add({id:'di',name:'Toàn hành trình',title:'Từ Wi-Fi đến đúng tab Chrome',
   lead:'Theo máy A mở hoc.test trong tab thứ hai. Chọn một bước để xem địa chỉ nào thay đổi rồi mở bài liên quan để thử từng cơ chế.',
   build:()=>journey.map(([sig,t,b,k,v,d,ends,link],i)=>({
    ...s(sig,t,b,[[k,v],...(i===7?[['A xác nhận SYN của server','ACK 5001']]:[]),['Chặng',i<4?'Vào mạng':i<8?'Mở TCP':i<12?'Bảo vệ kênh':'Tải trang']],d,
     band(['Mạng LAN','TCP & NAT','TLS 1.3','HTTP/2'],Math.floor(i/4)),ends),link,
-   at:({5:'3/1',6:'1/1',7:'3/3',11:'0/8',13:'1/4',15:'0/4'})[i]})),
+   at:({5:'3/1',6:'1/1',7:'3/3',11:'0/8',13:'1/4',14:'0/3',15:'0/7'})[i]})),
   notes:[['Mỗi bước có phải một gói tin?','Một bước có thể gộp cả lượt hỏi đáp. Một bản ghi TLS có thể trải qua nhiều segment TCP. Một segment cũng có thể mang nhiều bản ghi. Đây là kết nối mới, bỏ qua cache trình duyệt. <a href="index.html#di">Bài cơ bản</a> dùng HTTP/1.1, ở đây dùng HTTP/2 để theo dõi nhiều tab.']],
   quiz:['Ai biết phản hồi này thuộc tab 2?',['Switch','Router NAT','Chrome'],2,'Chrome giữ quan hệ giữa yêu cầu, kết nối, stream và thành phần đã yêu cầu dữ liệu.'],refs:[9293,8446,9113]});
 
